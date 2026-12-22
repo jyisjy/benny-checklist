@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BENNY Checklist Before Opening</title>
+<meta name="claude:search" content="ไทม์ไลน์และเช็กลิสต์ออนไลน์ก่อนเปิดร้านคาเฟ่ BENNY มีวันสำคัญ แผนภาพ Gantt แผนรายวันของแต่ละสัปดาห์ และรายการให้ติ๊ก แบ่งเป็น 10 สัปดาห์ ตั้งแต่ปลายธันวาคมถึงวันเปิดร้าน 1 มีนาคม ทุกคนที่มีสิทธิ์แก้ไขติ๊กได้ และเห็นตรงกันว่าใครติ๊กอะไรไปแล้ว หน้าตาเป็นภาพประกอบแบนโทนฟ้า ครีม แดง มีแถบความคืบหน้าและไฮไลต์สัปดาห์ปัจจุบัน">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Caveat+Brush&family=Pridi:wght@500&family=Noto+Sans+Thai+Looped:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFFDF7,#1D2230);--sky:light-dark(#B7D5F2,#2C4766);--cream:light-dark(#FFF5D2,#2A2A33);--card:light-dark(#FFFDF7,#23283A);--ink:light-dark(#2B2B35,#F4EFE2);--mut:light-dark(#5A5A66,#B9B6C2);--red:#D9432F;--yel:light-dark(#F7E39A,#6B5A1E);--line:light-dark(#2B2B35,#8C8FA3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans Thai Looped',Tahoma,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--sky);position:relative;overflow:hidden;padding:28px 20px 34px}
+.hero .in{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+.logo{font-family:'Gochi Hand',cursive;font-size:56px;line-height:1;letter-spacing:2px;margin:0}
+.logo .r{color:var(--red)}.logo .b{color:#4F86C6}.logo .k{color:var(--ink)}
+h1{font-family:'Caveat Brush','Gochi Hand',cursive;font-weight:400;font-size:clamp(36px,6vw,52px);line-height:1.05;margin:4px 0 10px}
+.sub{margin:0 0 18px;max-width:60ch}
+.prog{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:14px 16px;max-width:560px}
+.prog .row{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.bar{height:14px;border:2px solid var(--line);border-radius:99px;background:var(--cream);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .4s}
+.lamp{position:absolute;right:4%;top:-4px;width:min(30vw,220px);z-index:0}
+.status{margin:12px 0 0;font-size:14px;color:var(--ink)}
+</style>
+<header class="hero">
+<svg class="lamp" viewBox="0 0 100 130" aria-hidden="true"><path d="M50 0V30" stroke="#2B2B35" stroke-width="2.5" fill="none"/><path d="M40 30h20l5 12H35z" fill="#D9432F" stroke="#2B2B35" stroke-width="2.5"/><path d="M32 42h36l6 13H26z" fill="#D9432F" stroke="#2B2B35" stroke-width="2.5"/><path d="M22 55h56l6 12H16z" fill="#D9432F" stroke="#2B2B35" stroke-width="2.5"/><circle cx="50" cy="73" r="5" fill="#FFF5D2" stroke="#2B2B35" stroke-width="2.5"/><path d="M50 78L8 130H92Z" fill="#FFF5D2" opacity=".75"/></svg>
+<div class="in">
+<p class="logo"><span class="r">B</span><span class="b">E</span><span class="k">N</span><span class="r">N</span><span class="b">Y</span></p>
+<h1>Timeline &amp; Checklist</h1>
+<p class="sub">แผนตั้งแต่ 19 ธ.ค. จนถึงวันเปิดร้าน จ. 1 มี.ค. ดูไทม์ไลน์ด้านล่าง แล้วติ๊กเช็กลิสต์ไปทีละสัปดาห์ ใส่ชื่อก่อนติ๊ก ทุกคนที่เปิดลิงก์นี้จะเห็นตรงกันว่าอะไรเสร็จแล้ว ใครเป็นคนติ๊ก</p>
+<div class="prog"><div class="row"><span>เสร็จแล้ว</span><span id="pct">0 / 0</span></div><div class="bar"><i id="pbar"></i></div></div>
+<p class="status" id="status">กำลังโหลดว่าใครติ๊กอะไรไปแล้ว…</p>
+</div>
+</header>
+
+<style>
+.sec{max-width:1080px;margin:0 auto;padding:26px 16px 0}
+.sec h2{font-family:'Pridi',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px);line-height:1.2;margin:0 0 14px}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:700}.nav a{color:var(--red)}
+.ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px}
+.ms div{border:2px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card)}
+.ms .blue{background:var(--sky)}.ms .yellow{background:var(--yel)}.ms .red{background:var(--red);color:#FFFDF7;border-color:var(--red)}
+.ms b{display:block;color:var(--red);font-size:14px}.ms .red b{color:#FFF0B8}
+.ms strong{display:block;font-family:'Pridi',serif;font-weight:500;font-size:18px;line-height:1.3}
+.ms span{font-size:14px}
+.scroll{overflow-x:auto;border:2px solid var(--line);border-radius:10px;background:var(--card)}
+.gt{min-width:820px;padding:12px 14px 16px;position:relative}
+.gh,.gr{display:grid;grid-template-columns:150px 1fr;align-items:center}
+.gh .tr{position:relative;height:22px;font-size:13px;color:var(--mut)}
+.gh .tr span{position:absolute;top:0}
+.gr{min-height:40px;border-top:1px solid color-mix(in srgb,var(--line) 18%,transparent)}
+.gr .lb{font-weight:700;font-size:14px}
+.gr .tr{position:relative;height:40px}
+.gb{position:absolute;top:8px;height:24px;border:1.5px solid var(--line);border-radius:5px;font-size:12px;font-weight:600;line-height:21px;padding:0 6px;white-space:nowrap;overflow:hidden;color:#2B2B35}
+.gb.plan{background:#B7D5F2}.gb.wait{background:#F7E39A}.gb.site{background:#D9432F;color:#FFFDF7}.gb.key{background:#2B2B35}
+.feb{position:absolute;top:0;bottom:0;background:color-mix(in srgb,#F7E39A 35%,transparent)}
+.vl{position:absolute;top:0;bottom:0;width:2px}
+.mk{position:absolute;top:10px;font-size:18px;line-height:1;color:var(--ink);transform:translateX(-50%)}
+.lg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:10px 0 0}
+.lg i{display:inline-block;width:20px;height:12px;border:1.5px solid var(--line);border-radius:3px;margin-inline-end:6px;vertical-align:middle}
+</style>
+<nav class="sec nav" aria-label="ไปที่"><a href="#dates">วันสำคัญ</a><a href="#gantt">ภาพรวม</a><a href="#checklist">แผนรายสัปดาห์ + เช็กลิสต์</a></nav>
+<section class="sec" id="dates"><h2>วันสำคัญ</h2><div class="ms" id="ms"></div></section>
+<section class="sec" id="gantt"><h2>ภาพรวม 12 สัปดาห์</h2>
+<div class="scroll"><div class="gt" id="gt"></div></div>
+<p class="lg"><span><i style="background:#B7D5F2"></i>วางแผน / ออกแบบ</span><span><i style="background:#F7E39A"></i>ชิม / หา / รอของ</span><span><i style="background:#D9432F"></i>ลงมือที่ร้าน</span><span>✱ วันตัดสินใจ</span><span><i style="background:color-mix(in srgb,#F7E39A 35%,transparent)"></i>ก.พ. ไม่เสียค่าเช่า</span><span><i style="background:#D9432F;width:4px"></i>วันนี้</span></p>
+</section>
+<section class="sec" id="checklist"><h2>แผนรายสัปดาห์ + เช็กลิสต์</h2></section>
+<style>
+.tools{max-width:1080px;margin:18px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tools button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tools a{color:var(--red);font-weight:700;margin-inline-start:auto}
+.who{display:flex;align-items:center;gap:8px;font-weight:600}.who input{position:static;opacity:1;width:180px;height:auto;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+</style>
+<div class="tools" role="group" aria-label="ตัวกรอง">
+<button id="fAll" aria-pressed="true">ทั้งหมด</button>
+<button id="fOpen" aria-pressed="false">ยังไม่เสร็จ</button>
+<label class="who"><span>ชื่อคุณ</span><input id="who" type="text" maxlength="40" placeholder="ใส่ชื่อก่อนติ๊ก" autocomplete="nickname"></label>
+<a href="#" id="jump">ไปสัปดาห์นี้ ↓</a>
+</div>
+
+<style>
+main{max-width:1080px;margin:0 auto;padding:16px 16px 48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
+.wk{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:16px 18px;scroll-margin-top:16px}
+.wk.now{background:var(--cream);box-shadow:6px 6px 0 var(--red)}
+.wk h2{font-family:'Pridi',serif;font-weight:500;font-size:22px;margin:0;line-height:1.3}
+.wk .d{color:var(--red);font-weight:700;font-size:14px;margin:0}
+.wk .c{font-size:13px;color:var(--mut);margin:2px 0 6px}
+.tag{display:inline-block;background:var(--red);color:#FFFDF7;font-size:13px;font-weight:700;border-radius:99px;padding:1px 10px;margin-inline-start:6px;vertical-align:middle}
+ul{list-style:none;margin:0;padding:0}
+li{border-top:1.5px dashed color-mix(in srgb,var(--line) 35%,transparent)}
+li:first-child{border-top:0}
+label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;min-height:44px;cursor:pointer}
+input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:none;width:24px;height:24px;border:2px solid var(--line);border-radius:5px;background:var(--bg);margin-top:2px;display:grid;place-items:center}
+input:checked+.box{background:var(--red);border-color:var(--red)}
+input:checked+.box::after{content:"";width:6px;height:12px;border:solid #FFFDF7;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+input:disabled+.box{opacity:.55}
+.t{display:block}
+input:checked~.tx .t{text-decoration:line-through;color:var(--mut)}
+.by{display:block;font-size:13px;color:var(--mut)}
+.hide-done li.done{display:none}
+details{margin:4px 0 8px;font-size:14px}
+summary{cursor:pointer;font-weight:700;color:var(--red);min-height:32px}
+.pl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:6px 0 0;padding:8px 10px;background:color-mix(in srgb,var(--sky) 35%,transparent);border-radius:8px}
+.pl b{color:var(--red);white-space:nowrap}
+.pl .dot{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line);margin-inline-end:6px}
+.hide-done .wk.alldone{display:none}
+</style>
+<main id="weeks"></main>
+
+<style>
+footer{background:var(--sky);padding:22px 16px;text-align:center;font-size:14px}
+footer p{margin:0 auto;max-width:60ch}
+</style>
+<footer><p>จ. 1 มี.ค. 2570 เปิดร้าน BENNY · Coffee, Objects &amp; People.</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script id="data" type="application/json">{"weeks": [{"w": "สัปดาห์ 1", "d": "19–27 ธ.ค.", "s": "2026-12-19", "e": "2026-12-27", "plan": [{"c": "o", "d": "ศ. 18", "t": "สมัครอีเมลร้านแล้ว (recheck อีกทีว่าสมัครแล้วหรือยัง)"}, {"c": "s", "d": "ส. 19 – อ. 22", "t": "คุยคนออกแบบร้าน เริ่มทำแบบ"}, {"c": "s", "d": "ส. 19 – อ. 22", "t": "ตัดสินใจ 14 รายการในลิสต์อุปกรณ์ที่ยังเป็น 0"}, {"c": "t", "d": "จ. 21 – พ. 23", "t": "หาโรงคั่ว 3–5 เจ้า มัทฉะ 3–5 แบรนด์ ร้านขนม 5–8 เจ้า ขอตัวอย่างกับราคาส่ง"}, {"c": "s", "d": "อ. 22 – ศ. 25", "t": "ขอใบเสนอราคาของใหญ่ ส่งคำถามไปหาเจ้าของโครงการ"}, {"c": "f", "d": "ภายใน ศ. 25", "t": "ส่งคำถาม 4 ข้อกับลิสต์ packaging ให้น้องเฟรม"}], "items": [{"id": "w1-1", "t": "เริ่มทำแบบร้านกับคนออกแบบ"}, {"id": "w1-2", "t": "recheck ว่าอีเมลร้านสมัครแล้ว"}, {"id": "w1-3", "t": "ตัดสินใจ 14 รายการที่ยังเป็น 0"}, {"id": "w1-4", "t": "ขอตัวอย่าง กาแฟ มัทฉะ ขนม"}, {"id": "w1-5", "t": "ขอใบเสนอราคาของใหญ่"}, {"id": "w1-6", "t": "ส่งคำถาม 4 ข้อให้น้องเฟรม"}, {"id": "w1-7", "t": "ถามเจ้าของโครงการ แปลน ไฟ น้ำ ป้าย"}]}, {"w": "สัปดาห์ 2", "d": "28 ธ.ค. – 3 ม.ค.", "s": "2026-12-28", "e": "2027-01-03", "plan": [{"c": "s", "d": "จ. 28 – พ. 30", "t": "แก้แบบร้านรอบสุดท้าย แบบร้านเสร็จก่อนปีใหม่"}, {"c": "o", "d": "จ. 28 – อ. 29", "t": "ซื้อโทรศัพท์ร้าน เปิดเบอร์ เอาไว้ใช้สมัครทุกช่องทาง"}, {"c": "o", "d": "พ. 30", "t": "เช็กว่าชื่อร้านยังว่างอยู่ไหมใน IG กับ LINE OA"}, {"c": "f", "d": "ภายใน พฤ. 31", "t": "ได้ดราฟต์แรก โลโก้ 4 แบบ สี ฟอนต์ persona"}, {"c": "f", "d": "1 – 3 ม.ค.", "t": "หยุดปีใหม่ เปิดดูดราฟต์ชิล ๆ จดคอมเมนต์ไว้"}], "items": [{"id": "w2-1", "t": "แบบร้านเสร็จ (พ. 30)"}, {"id": "w2-2", "t": "ซื้อโทรศัพท์ร้าน เปิดเบอร์"}, {"id": "w2-3", "t": "เช็กชื่อร้านใน IG กับ LINE OA"}, {"id": "w2-4", "t": "ได้ดราฟต์แรกจากน้องเฟรม"}, {"id": "w2-5", "t": "จดคอมเมนต์ดราฟต์ไว้"}]}, {"w": "สัปดาห์ 3", "d": "4–10 ม.ค.", "s": "2027-01-04", "e": "2027-01-10", "plan": [{"c": "f", "d": "จ. 4", "t": "ส่งคอมเมนต์ดราฟต์แรกทีเดียวให้จบ แล้วเลือกไปทางเดียว"}, {"c": "o", "d": "จ. 4 – ศ. 8", "t": "สมัคร IG, FB, LINE OA, Google Business Profile ยังไม่ต้องโพสต์"}, {"c": "s", "d": "จ. 4", "t": "ส่งแบบร้านให้ผู้รับเหมา 2–3 เจ้า ขอราคา"}, {"c": "t", "d": "อ. 5 – พฤ. 7", "t": "ชิมมัทฉะ ทั้งแบบเพียวและลาเต้"}, {"c": "t", "d": "พ. 6 – ศ. 8", "t": "ชิมเมล็ดตัวอย่าง คัดเหลือ 2–3 โรงคั่ว"}, {"c": "t", "d": "อา. 10", "t": "ชิมขนมรอบแรก 5–8 เจ้า"}], "items": [{"id": "w3-1", "t": "ส่งคอมเมนต์ดราฟต์แรก"}, {"id": "w3-2", "t": "ส่งแบบให้ผู้รับเหมาขอราคา"}, {"id": "w3-3", "t": "สมัคร IG FB LINE OA Google"}, {"id": "w3-4", "t": "ชิมมัทฉะ"}, {"id": "w3-5", "t": "ชิมเมล็ดกาแฟ คัดเหลือ 2–3"}, {"id": "w3-6", "t": "ชิมขนมรอบแรก (อา. 10)"}]}, {"w": "สัปดาห์ 4", "d": "11–17 ม.ค.", "s": "2027-01-11", "e": "2027-01-17", "plan": [{"c": "f", "d": "จ. 11 → พ. 13", "t": "ได้ดราฟต์ 2 แล้วส่งคอมเมนต์กลับ (รอบแก้ที่ 2)"}, {"c": "t", "d": "อ. 12", "t": "ไปชิมเอสเปรสโซกับลาเต้ที่โรงคั่ว 2–3 เจ้า"}, {"c": "f", "d": "ศ. 15", "t": "CI final เลือกกาแฟกับมัทฉะ ตกลงผู้รับเหมา เริ่มสั่งของใหญ่"}, {"c": "t", "d": "ส. 16", "t": "ชิมขนมรอบสอง 2–3 เจ้า ชิมคู่กับเครื่องดื่มไปเลย"}, {"c": "o", "d": "อา. 17", "t": "เปลี่ยนรูปโปรไฟล์ทุกช่องทางเป็นโลโก้จริง"}], "items": [{"id": "w4-1", "t": "คอมเมนต์ดราฟต์ 2 (พ. 13)"}, {"id": "w4-2", "t": "ชิมที่โรงคั่ว (อ. 12)"}, {"id": "w4-3", "t": "CI final เลือกกาแฟ มัทฉะ (ศ. 15)"}, {"id": "w4-4", "t": "ตกลงผู้รับเหมา เริ่มสั่งของใหญ่"}, {"id": "w4-5", "t": "ชิมขนมรอบสอง (ส. 16)"}, {"id": "w4-6", "t": "เปลี่ยนรูปโปรไฟล์เป็นโลโก้จริง"}]}, {"w": "สัปดาห์ 5", "d": "18–24 ม.ค.", "s": "2027-01-18", "e": "2027-01-24", "plan": [{"c": "t", "d": "อ. 19", "t": "ไฟนอลขนม เลือกร้านกับ 6–8 เมนู แล้วดูว่าต้องมีตู้โชว์เย็นไหม"}, {"c": "s", "d": "อ. 19", "t": "เลือกเสื้อพนักงาน เชิ้ตหรือเสื้อยืด"}, {"c": "s", "d": "พ. 20", "t": "เข้าร้าน วัดจริงกับผู้รับเหมา เริ่มเดินไฟ น้ำ แอร์"}, {"c": "f", "d": "ภายใน ศ. 22", "t": "ได้ front store design ส่งต่อให้ผู้รับเหมา"}, {"c": "s", "d": "ภายใน ศ. 22", "t": "สั่งของใหญ่ให้ครบ"}], "items": [{"id": "w5-1", "t": "ไฟนอลขนม + ตู้โชว์ (อ. 19)"}, {"id": "w5-2", "t": "เลือกเสื้อพนักงาน (อ. 19)"}, {"id": "w5-3", "t": "ลิสต์จาน แก้ว ช้อนส้อม"}, {"id": "w5-4", "t": "เข้าหน้างาน (พ. 20)"}, {"id": "w5-5", "t": "ได้ front store design"}, {"id": "w5-6", "t": "สั่งของใหญ่ครบ (ศ. 22)"}]}, {"w": "สัปดาห์ 6", "d": "25–31 ม.ค.", "s": "2027-01-25", "e": "2027-01-31", "plan": [{"c": "f", "d": "จ. 25", "t": "ส่งไฟล์ packaging 8 ชิ้นเข้าโรงพิมพ์ ลงประกาศรับพนักงาน"}, {"c": "f", "d": "ภายใน จ. 25", "t": "ได้ลายเสื้อ ขอราคาโรงงาน 2–3 เจ้า"}, {"c": "t", "d": "พ. 27", "t": "สรุปเมนู ราคา ต้นทุน ส่งให้น้องเฟรมทำเมนู"}, {"c": "f", "d": "ภายใน ศ. 29", "t": "ได้ social pack, key visual, poster 6 แบบ, character 2 ตัว"}, {"c": "t", "d": "ส. 30", "t": "ไปเลือกจาน ชาม แก้ว ช้อนส้อม ให้เข้ากับโทนร้าน"}, {"c": "o", "d": "ศ. 29 – อา. 31", "t": "ตั้ง rich menu กับข้อความต้อนรับใน LINE OA วางคิวโพสต์ ก.พ."}], "items": [{"id": "w6-1", "t": "ส่งไฟล์ packaging เข้าโรงพิมพ์"}, {"id": "w6-2", "t": "ได้ลายเสื้อ ขอราคาโรงงาน"}, {"id": "w6-3", "t": "ลงประกาศรับพนักงาน"}, {"id": "w6-4", "t": "สรุปเมนู ราคา ต้นทุน (พ. 27)"}, {"id": "w6-5", "t": "เลือกจาน ชาม แก้ว ช้อนส้อม (ส. 30)"}, {"id": "w6-6", "t": "ตั้ง LINE OA rich menu"}]}, {"w": "สัปดาห์ 7", "d": "1–7 ก.พ.", "s": "2027-02-01", "e": "2027-02-07", "plan": [{"c": "o", "d": "จ. 1", "t": "โพสต์แรกด้วย key visual ใส่วันเปิดใน Google"}, {"c": "s", "d": "จ. 1", "t": "สั่งผลิตเสื้อพนักงาน"}, {"c": "t", "d": "จ. 1", "t": "สั่งจาน ชาม แก้ว ช้อนส้อม"}, {"c": "s", "d": "ทั้งสัปดาห์", "t": "สัมภาษณ์พนักงาน แวะดูงานก่อสร้างทุกวันจันทร์"}, {"c": "f", "d": "ศ. 5", "t": "เมนูเสร็จ ส่งพิมพ์เมนูกับป้ายเมนู"}, {"c": "s", "d": "ทั้งสัปดาห์", "t": "ยื่นเอกสารร้าน ใบอนุญาต (recheck อีกทีว่าต้องขอไหม)"}], "items": [{"id": "w7-1", "t": "โพสต์แรก + วันเปิดใน Google"}, {"id": "w7-2", "t": "สั่งเสื้อพนักงาน"}, {"id": "w7-3", "t": "สั่งจาน แก้ว ช้อนส้อม"}, {"id": "w7-4", "t": "สัมภาษณ์พนักงาน"}, {"id": "w7-5", "t": "ส่งพิมพ์เมนู (ศ. 5)"}, {"id": "w7-6", "t": "เอกสารร้าน (recheck ใบอนุญาต)"}]}, {"w": "สัปดาห์ 8", "d": "8–14 ก.พ.", "s": "2027-02-08", "e": "2027-02-14", "plan": [{"c": "o", "d": "ตั้งแต่ จ. 8", "t": "โพสต์สัปดาห์ละ 2–3 ครั้ง เล่าเรื่องทำร้าน เมนู ทีม"}, {"c": "f", "d": "พ. 10", "t": "ได้ merchandise 5 ชิ้น ถ้าจะแจกวันเปิดก็สั่งผลิตเลย"}, {"c": "s", "d": "ศ. 12", "t": "คอนเฟิร์มพนักงาน เริ่มงาน 19 ก.พ. สั่งของเล็กให้มาส่ง 15–20 ก.พ."}, {"c": "t", "d": "ศ. 12", "t": "จาน แก้ว ช้อนส้อมมาถึงร้าน"}, {"c": "s", "d": "อา. 14", "t": "งานก่อสร้างหลักควรเสร็จ"}], "items": [{"id": "w8-1", "t": "โพสต์สัปดาห์ละ 2–3 ครั้ง"}, {"id": "w8-2", "t": "รับ merchandise (พ. 10)"}, {"id": "w8-3", "t": "คอนเฟิร์มพนักงาน (ศ. 12)"}, {"id": "w8-4", "t": "จาน แก้ว ช้อนส้อมมาถึง"}, {"id": "w8-5", "t": "สั่งของเล็ก ของหลังร้าน"}, {"id": "w8-6", "t": "ก่อสร้างหลักเสร็จ (อา. 14)"}]}, {"w": "สัปดาห์ 9", "d": "15–21 ก.พ.", "s": "2027-02-15", "e": "2027-02-21", "plan": [{"c": "s", "d": "จ. 15 – อา. 21", "t": "ติดตั้งเครื่อง ตู้ กรองน้ำ POS เก็บงานที่เหลือ"}, {"c": "s", "d": "พฤ. 18", "t": "ของพิมพ์กับเสื้อพนักงานมาถึง ติดป้าย จัดร้านตาม front store design"}, {"c": "t", "d": "ศ. 19", "t": "พนักงานเริ่มงาน เทรนบาร์ ตั้งสูตรกับเมล็ดที่เลือก"}, {"c": "o", "d": "ส. 20", "t": "ถ่ายรูปร้านกับเมนูจริง"}], "items": [{"id": "w9-1", "t": "ติดตั้งเครื่อง ตู้ POS"}, {"id": "w9-2", "t": "ของพิมพ์ + เสื้อมาถึง (พฤ. 18)"}, {"id": "w9-3", "t": "ติดป้าย จัดร้าน"}, {"id": "w9-4", "t": "พนักงานเริ่มงาน เทรนบาร์"}, {"id": "w9-5", "t": "ถ่ายรูปร้านกับเมนู (ส. 20)"}]}, {"w": "สัปดาห์ 10", "d": "22 ก.พ. – 1 มี.ค.", "s": "2027-02-22", "e": "2027-03-01", "plan": [{"c": "o", "d": "จ. 22", "t": "อัปรูปร้านลง Google Maps ถ้า Google ขอยืนยันก็ทำวันนี้"}, {"c": "t", "d": "อ. 23", "t": "สั่งขนมล็อตทดลอง ซ้อมขายจริงผ่าน POS"}, {"c": "o", "d": "พฤ. 25 – ส. 27", "t": "soft open ชวนแอด LINE OA ขอรีวิวแรก"}, {"c": "s", "d": "อา. 28", "t": "วันเผื่อ แก้สิ่งที่เจอ"}, {"c": "o", "d": "จ. 1 มี.ค.", "t": "เปิดร้าน BENNY!"}], "items": [{"id": "w10-1", "t": "รูปร้านลง Google Maps"}, {"id": "w10-2", "t": "สั่งขนมล็อตทดลอง"}, {"id": "w10-3", "t": "ซ้อมขายผ่าน POS"}, {"id": "w10-4", "t": "soft open (25–27 ก.พ.)"}, {"id": "w10-5", "t": "วันเผื่อ (อา. 28)"}, {"id": "w10-6", "t": "เปิดร้าน 1 มี.ค.!"}]}], "gantt": [{"l": "น้องเฟรม: CI", "b": [{"s": 3, "e": 17, "k": "plan", "t": "รอดราฟต์ 1"}, {"s": 17, "e": 32, "k": "plan", "t": "แก้ 2 รอบ → final"}], "m": [32]}, {"l": "น้องเฟรม: งานต่อ", "b": [{"s": 35, "e": 46, "k": "plan", "t": "ของเปิดร้าน"}, {"s": 46, "e": 58, "k": "plan", "t": "เมนู + merch"}], "m": []}, {"l": "กาแฟ & มัทฉะ", "b": [{"s": 7, "e": 21, "k": "wait", "t": "ขอตัวอย่าง"}, {"s": 21, "e": 32, "k": "wait", "t": "ชิม · เลือก"}, {"s": 67, "e": 75, "k": "site", "t": "ตั้งสูตร"}], "m": [32]}, {"l": "ขนม & เมนู", "b": [{"s": 7, "e": 27, "k": "wait", "t": "หาร้าน + ขอตัวอย่าง"}, {"s": 27, "e": 36, "k": "wait", "t": "ชิม 2 รอบ"}, {"s": 36, "e": 44, "k": "plan", "t": "สรุปเมนู"}], "m": [36]}, {"l": "ร้าน & ก่อสร้าง", "b": [{"s": 5, "e": 16, "k": "plan", "t": "แบบร้าน"}, {"s": 21, "e": 37, "k": "wait", "t": "ขอราคา · เลือกผู้รับเหมา"}, {"s": 37, "e": 63, "k": "site", "t": "ก่อสร้าง"}, {"s": 63, "e": 73, "k": "site", "t": "ติดป้าย"}], "m": [16]}, {"l": "อุปกรณ์", "b": [{"s": 5, "e": 21, "k": "plan", "t": "คัดลิสต์"}, {"s": 21, "e": 39, "k": "wait", "t": "ขอราคา · สั่ง"}, {"s": 39, "e": 63, "k": "wait", "t": "รอของมาส่ง"}, {"s": 63, "e": 70, "k": "site", "t": "ติดตั้ง"}], "m": []}, {"l": "ออนไลน์", "b": [{"s": 21, "e": 49, "k": "plan", "t": "IG · Maps · LINE OA (ยังไม่โพสต์)"}, {"s": 49, "e": 73, "k": "wait", "t": "ทีเซอร์ นับถอยหลัง"}, {"s": 73, "e": 76, "k": "key", "t": ""}], "m": []}, {"l": "ทีม & เอกสาร", "b": [{"s": 21, "e": 42, "k": "plan", "t": "เอกสาร · บัญชี"}, {"s": 42, "e": 56, "k": "plan", "t": "รับพนักงาน"}, {"s": 56, "e": 67, "k": "wait", "t": "POS · เน็ต"}, {"s": 67, "e": 75, "k": "site", "t": "เทรน"}], "m": []}], "ms": [{"d": "30–31 ธ.ค.", "t": "แบบร้านเสร็จ + ได้ดราฟต์แรก", "x": "แบบร้านเสร็จก่อนปีใหม่ ดราฟต์จากน้องเฟรมก็มาช่วงนี้", "k": "blue"}, {"d": "4 ม.ค.", "t": "เปิดบัญชีออนไลน์รอไว้", "x": "IG, FB, LINE OA, Google Maps แต่ยังไม่โพสต์อะไร", "k": ""}, {"d": "15 ม.ค.", "t": "ล็อก CI เลือกกาแฟกับมัทฉะ", "x": "วันเดียวกันตกลงผู้รับเหมา แล้วเริ่มสั่งของใหญ่", "k": "yellow"}, {"d": "19–20 ม.ค.", "t": "เลือกขนม แล้วเข้าร้าน", "x": "ไฟนอลเบเกอรี่วันที่ 19 อีกวันเข้าหน้างานเลย", "k": "yellow"}, {"d": "1 ก.พ.", "t": "โพสต์แรก + เดือนไม่เสียค่าเช่า", "x": "ใช้ ก.พ. ทั้งเดือนสร้างร้านให้เสร็จ", "k": "blue"}, {"d": "จ. 1 มี.ค.", "t": "เปิดร้าน!", "x": "soft open กันก่อน 25–27 ก.พ.", "k": "red"}]}</script>
+<script>
+{
+const DATA=JSON.parse(document.getElementById('data').textContent),WEEKS=DATA.weeks;
+const ALL=WEEKS.flatMap(w=>w.items);
+let ticks={},sb=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+const CAT={f:'#B7D5F2',t:'#F7E39A',s:'#D9432F',o:'#2B2B35'};
+const nowIdx=WEEKS.findIndex(w=>today>=w.s&&today<=w.e);
+const fmt=ms=>{try{return new Date(ms).toLocaleDateString('th-TH',{day:'numeric',month:'short'})}catch(e){return ''}};
+
+$('weeks').innerHTML=WEEKS.map((w,i)=>`<section class="wk${i===nowIdx?' now':''}" id="wk${i+1}" data-i="${i}">
+<p class="d">${esc(w.d)}</p><h2>${esc(w.w)}${i===nowIdx?'<span class="tag">สัปดาห์นี้</span>':''}</h2><p class="c" id="c${i}"></p>
+<details${i===nowIdx?' open':''}><summary>แผนสัปดาห์นี้</summary><div class="pl">${w.plan.map(p=>`<b><span class="dot" style="background:${CAT[p.c]||'#fff'}"></span>${esc(p.d)}</b><span>${esc(p.t)}</span>`).join('')}</div></details>
+<ul>${w.items.map(it=>`<li id="li-${it.id}"><label><input type="checkbox" id="${it.id}" data-id="${it.id}"><span class="box" aria-hidden="true"></span><span class="tx"><span class="t">${esc(it.t)}</span><span class="by" id="by-${it.id}"></span></span></label></li>`).join('')}</ul></section>`).join('');
+
+
+$('ms').innerHTML=DATA.ms.map(m=>`<div class="${esc(m.k)}"><b>${esc(m.d)}</b><strong>${esc(m.t)}</strong><span>${esc(m.x)}</span></div>`).join('');
+{
+const D=84,pc=d=>(d/D*100).toFixed(3)+'%',start=new Date(2026,11,14);
+const dayIdx=(()=>{const n=new Date();n.setHours(0,0,0,0);return Math.round((n-start)/864e5)})();
+const wk=[14,21,28,4,11,18,25,1,8,15,22,1];
+let h=`<div class="gh"><span></span><div class="tr">${wk.map((x,k)=>`<span style="left:${pc(k*7)}">${k===0?'ธ.ค. ':k===3?'ม.ค. ':k===7?'ก.พ. ':k===11?'มี.ค. ':''}${x}</span>`).join('')}</div></div>`;
+h+=DATA.gantt.map(r=>`<div class="gr"><span class="lb">${esc(r.l)}</span><div class="tr"><div class="feb" style="left:${pc(49)};width:${pc(28)}"></div>${r.b.map(b=>`<div class="gb ${esc(b.k)}" style="left:${pc(b.s)};width:calc(${pc(b.e-b.s)} - 2px)" title="${esc(b.t)}">${esc(b.t)}</div>`).join('')}${r.m.map(d=>`<span class="mk" style="left:${pc(d)}" aria-label="วันตัดสินใจ">✱</span>`).join('')}${dayIdx>=0&&dayIdx<=D?`<div class="vl" style="left:${pc(dayIdx)};background:#D9432F"></div>`:''}<div class="vl" style="left:${pc(37)};background:var(--line);opacity:.5"></div><div class="vl" style="left:${pc(77)};background:#D9432F"></div></div></div>`).join('');
+h+=`<div class="gh" style="margin-top:6px"><span></span><div class="tr"><span style="left:${pc(37)}">เข้าร้าน 20 ม.ค.</span><span style="left:${pc(70)}">เปิด 1 มี.ค.</span></div></div>`;
+$('gt').innerHTML=h;
+}
+
+function render(){
+  let done=0;
+  WEEKS.forEach((w,i)=>{
+    let wd=0;
+    w.items.forEach(it=>{
+      const t=ticks[it.id],on=!!(t&&t.done);
+      const cb=$(it.id);if(cb.checked!==on)cb.checked=on;
+      $('li-'+it.id).classList.toggle('done',on);
+      const by=$('by-'+it.id);
+      if(on){by.textContent='ติ๊กโดย '+(t.by||'ใครสักคน')+(t.at?' · '+fmt(t.at):'')}else by.textContent='';
+      if(on){done++;wd++}
+    });
+    $('c'+i).textContent=`เสร็จ ${wd} จาก ${w.items.length}`;
+    $('wk'+(i+1)).classList.toggle('alldone',wd===w.items.length);
+  });
+  $('pct').textContent=`${done} / ${ALL.length}`;
+  $('pbar').style.width=(ALL.length?done/ALL.length*100:0)+'%';
+}
+render();
+
+const setFilter=open=>{document.body.classList.toggle('hide-done',open);$('fAll').setAttribute('aria-pressed',!open);$('fOpen').setAttribute('aria-pressed',open)};
+$('fAll').addEventListener('click',()=>setFilter(false));
+$('fOpen').addEventListener('click',()=>setFilter(true));
+$('jump').addEventListener('click',e=>{e.preventDefault();const el=$('wk'+((nowIdx<0?(today<WEEKS[0].s?0:WEEKS.length-1):nowIdx)+1));el.scrollIntoView({behavior:'smooth',block:'start'})});
+
+$('weeks').addEventListener('change',async e=>{
+  const cb=e.target;if(!cb.dataset||!cb.dataset.id)return;
+  const id=cb.dataset.id,prev=ticks[id];
+  const next={id,done:cb.checked,by:(($('who').value||'').trim()).slice(0,40),at:Date.now()};
+  try{localStorage.setItem('benny-who',next.by)}catch(_){}
+  ticks[id]=next;render();
+  if(!sb){try{localStorage.setItem('benny-ticks',JSON.stringify(ticks))}catch(_){}return}
+  const {error}=await sb.from('ticks').upsert(next);
+  if(error){ticks[id]=prev;render();$('status').textContent='บันทึกไม่ได้ ลองรีเฟรชแล้วติ๊กใหม่'}
+});
+if(0)addEventListener('claude:export',e=>e.detail.setRows('#weeks',ALL.map(it=>{const w=WEEKS.find(x=>x.items.includes(it));const t=ticks[it.id];return{'สัปดาห์':w.w+' '+w.d,'รายการ':it.t,'เสร็จแล้ว':t&&t.done?'ใช่':'ยัง'}})));
+
+(async()=>{
+  try{$('who').value=localStorage.getItem('benny-who')||''}catch(_){}
+  const C=window.BENNY_CONFIG||{};
+  if(!C.url||!C.key||!window.supabase){
+    try{ticks=JSON.parse(localStorage.getItem('benny-ticks')||'{}')}catch(_){ticks={}}
+    render();$('status').textContent='ยังไม่ได้ต่อฐานข้อมูล ตอนนี้ติ๊กแล้วจำไว้แค่ในเครื่องนี้';return;
+  }
+  sb=window.supabase.createClient(C.url,C.key);
+  const timer=setTimeout(()=>$('status').textContent='ยังโหลดไม่ขึ้น ลองรีเฟรชอีกครั้ง',10000);
+  const load=async()=>{const {data,error}=await sb.from('ticks').select('*');if(error)throw error;const t={};data.forEach(r=>t[r.id]=r);ticks=t;render()};
+  try{await load();clearTimeout(timer);$('status').textContent='ติ๊กได้เลย ทุกคนที่เปิดลิงก์นี้จะเห็นตรงกัน'}
+  catch(err){clearTimeout(timer);$('status').textContent='โหลดข้อมูลไม่ได้ ลองรีเฟรชอีกครั้ง';return}
+  sb.channel('ticks').on('postgres_changes',{event:'*',schema:'public',table:'ticks'},p=>{const r=p.new;if(r&&r.id){ticks[r.id]=r;render()}}).subscribe();
+})();
+}
+</script>
+</body>
+</html>
