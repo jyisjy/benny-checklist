@@ -21,13 +21,13 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 header{background:var(--butter);padding:14px 0 12px}
 header .in{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 h1{color:var(--red);font-size:44px}h1 svg{display:block;height:66px;width:auto;overflow:visible}
-#stage{position:relative;height:min(64vh,640px);min-height:380px;background:var(--sky)}
+#stage{position:relative;height:min(64vh,640px);min-height:380px;background:#FFFDF6}
 #stage canvas{display:block;width:100%;height:100%}
 #zoom{position:absolute;right:14px;bottom:14px;display:grid;gap:8px}
 #zoom button{width:46px;padding:0;font-size:22px}
 #msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
 .bar{background:var(--butter);padding:14px 0 18px}
-.row{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;padding:4px 0 8px}
 .row button{flex:none}
 .bar b{display:block;margin-top:6px}
 .sw{display:inline-flex;margin-right:8px;vertical-align:-3px}.sw i{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--ink);margin-right:-5px}
@@ -45,13 +45,13 @@ h1{color:var(--red);font-size:44px}h1 svg{display:block;height:66px;width:auto;o
 <style>
 .sec{padding:48px 0}
 #shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px;margin-top:22px}
-#shots figure{margin:0}#shots figure:first-child{grid-column:1/-1}
+#shots figure{margin:0}#shots figure:nth-child(4){grid-column:1/-1}
 #shots img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border:2px solid var(--ink);border-radius:18px;background:var(--sky)}
-#shots figure:first-child img{aspect-ratio:2/1}
+#shots figure:nth-child(4) img{aspect-ratio:2/1}
 figcaption{padding-top:10px}
-@media(max-width:680px){#shots{grid-template-columns:minmax(0,1fr)}#shots figure:first-child img{aspect-ratio:3/2}}
+@media(max-width:680px){#shots{grid-template-columns:minmax(0,1fr)}#shots figure:nth-child(4) img{aspect-ratio:3/2}}
 </style>
-<section class="sec"><div class="in"><h2>ห้ามุมของร้าน</h2><div id="shots"></div></div></section>
+<section class="sec"><div class="in"><h2>ดูครบ 5 มุม</h2><div id="shots"></div></div></section>
 
 <style>
 #plan{background:var(--blue)}
@@ -62,29 +62,29 @@ figcaption{padding-top:10px}
 @media(max-width:760px){#plan .in{grid-template-columns:minmax(0,1fr)}#plan text{font-size:18px}}
 </style>
 <section class="sec" id="plan"><div class="in">
-<svg viewBox="-50 -50 690 690" role="img" aria-label="ผังร้านจากด้านบน บาร์อยู่ขวา ที่นั่งอยู่ซ้าย ประตูหน้าขวา">
+<svg viewBox="-50 -50 670 690" role="img" aria-label="ผังร้านจากด้านบน บาร์อยู่ขวา ที่นั่งอยู่ซ้าย ประตูหน้าขวา">
 <g stroke="#3B2A1E" stroke-width="2.5">
 <rect width="550" height="500" fill="#fff"/>
-<path d="M0 0H240V50H50V385H0Z" fill="#F3E58A"/>
-<g fill="#C8352B"><circle cx="90" cy="98" r="28"/><circle cx="200" cy="95" r="28"/><circle cx="90" cy="250" r="28"/><circle cx="85" cy="345" r="22"/></g>
-<g fill="#8EC5E8"><circle cx="200" cy="155" r="18"/><circle cx="152" cy="250" r="18"/></g>
-<rect x="340" y="90" width="60" height="65" fill="#8EC5E8"/><rect x="340" y="155" width="60" height="95" fill="#8EC5E8"/><rect x="340" y="250" width="60" height="80" fill="#F3E58A"/>
-<rect x="490" y="90" width="60" height="240" fill="#CFE7F5"/><rect x="524" y="335" width="20" height="75" fill="#C8352B"/>
+<rect x="5" y="270" width="40" height="182" fill="#F3E58A"/><rect x="5" y="452" width="235" height="42" fill="#F3E58A"/>
+<g fill="#F3E58A"><rect x="63" y="52" width="46" height="42"/><rect x="139" y="52" width="46" height="42"/><rect x="63" y="189" width="46" height="42"/><rect x="139" y="189" width="46" height="42"/></g>
+<g fill="#FBF4E1"><rect x="55" y="110" width="69" height="60"/><rect x="126" y="110" width="69" height="60"/><circle cx="85" cy="314" r="21"/><circle cx="90" cy="408" r="21"/><circle cx="185" cy="408" r="21"/></g>
+<rect x="312" y="0" width="66" height="148" fill="#8EC5E8"/><rect x="492" y="5" width="58" height="195" fill="#CFE7F5"/>
+<rect x="310" y="242" width="65" height="56" fill="#8EC5E8"/><rect x="375" y="242" width="95" height="56" fill="#8EC5E8"/><rect x="470" y="242" width="80" height="56" fill="#F3E58A"/>
+<rect x="516" y="305" width="20" height="75" fill="#C8352B"/>
 </g>
-<g fill="none" stroke="#3B2A1E" stroke-width="9"><path d="M395 500H375M0 500V0H550V315M550 485V500H485"/></g>
-<g stroke="#4B9ACB" stroke-width="7"><path d="M0 500H375M550 315V485"/></g>
-<path d="M395 500V590A90 90 0 0 0 485 500" fill="none" stroke="#C8352B" stroke-width="3" stroke-dasharray="7 6"/>
-<g fill="#3B2A1E"><circle cx="100" cy="25" r="5"/><circle cx="25" cy="110" r="5"/><circle cx="200" cy="25" r="5"/><circle cx="200" cy="155" r="5"/><circle cx="25" cy="250" r="5"/><circle cx="152" cy="250" r="5"/><circle cx="25" cy="345" r="5"/></g>
-<g text-anchor="end"><text x="330" y="128">สั่ง/จ่าย 65</text><text x="330" y="208">รับกาแฟ 95</text><text x="330" y="295">ตู้ขนม 80</text></g>
-<text x="514" y="378" text-anchor="end">ชั้นโชว์</text>
-<text x="445" y="215" text-anchor="middle">หลังบาร์</text>
+<g fill="none" stroke="#3B2A1E" stroke-width="9"><path d="M25 500H0V0H550V300M550 472V500H528"/></g>
+<g stroke="#4B9ACB" stroke-width="7"><path d="M25 500H412M550 300V472"/></g>
+<path d="M415 500V610A110 110 0 0 0 525 500" fill="none" stroke="#C8352B" stroke-width="3" stroke-dasharray="7 6"/>
+<g fill="#C8352B"><circle cx="86" cy="73" r="7"/><circle cx="162" cy="73" r="7"/><circle cx="86" cy="210" r="7"/><circle cx="162" cy="210" r="7"/><circle cx="25" cy="328" r="7"/><circle cx="82" cy="473" r="7"/><circle cx="178" cy="473" r="7"/></g>
+<g text-anchor="middle"><text x="342" y="320">สั่ง 65</text><text x="422" y="320">รับ 95</text><text x="510" y="232">ตู้ขนม 80</text><text x="345" y="80">เครื่อง</text><text x="521" y="105">ซิงก์</text></g>
+<text x="506" y="352" text-anchor="end">ชั้นโชว์</text>
 <text x="275" y="-18" text-anchor="middle">5.50 ม.</text>
 <text x="-22" y="250" text-anchor="middle" transform="rotate(-90 -22 250)">5.00 ม.</text>
-<text x="582" y="400" text-anchor="middle" transform="rotate(90 582 400)">กระจกฝั่งสวน 1.70 ม.</text>
-<text x="185" y="532" text-anchor="middle">กระจกหน้าร้าน</text><text x="497" y="560">ประตู</text>
+<text x="575" y="386" text-anchor="middle" transform="rotate(90 575 386)">กระจกสวน 1.70 ม.</text>
+<text x="200" y="534" text-anchor="middle">กระจกหน้าร้าน</text><text x="530" y="566">ประตูเดิม</text>
 </svg>
 <div><h2>ผังเดิม แค่เปลี่ยนสี</h2>
-<ul><li>จากฝั่งลูกค้า: สั่งและจ่ายซ้าย รับกาแฟกลาง ตู้ขนมขวา</li><li>เบาะตัว L กับโต๊ะอยู่ซ้าย จุดสีน้ำตาลคือ 7 ที่นั่ง</li><li>ชั้นโชว์ 75 × 20 × 80 ซม. ขนานกระจก มองเห็นจากสวน</li><li>กระจกหลังบาร์ปิดทึบ เส้นบนกระจกสวนตรงกับหน้าร้าน</li></ul></div>
+<ul><li>บาร์ 2.40 ม. ขนานหน้าร้าน จากฝั่งลูกค้า สั่งและจ่ายซ้าย รับกาแฟกลาง ตู้ขนมขวา</li><li>ม้านั่งตัว L มุมกระจก 3 ที่ โต๊ะด้านในกับสตูล 4 ที่ จุดแดงคือที่นั่ง</li><li>ชั้นโชว์ 75 × 20 × 80 ซม. ชิดปลายบาร์ ขนานกระจกฝั่งสวน</li><li>กระจกหลังบาร์ปิดทึบ เส้นบนกระจกสวนตรงกับหน้าร้าน</li></ul></div>
 </div></section>
 
 <style>
@@ -98,7 +98,7 @@ footer{background:var(--red);color:#fff;padding:32px 0 40px}footer p+p{margin-to
 <section class="sec" id="col"><div class="in"><h2 id="ctitle"></h2><div class="pal" id="pal"></div></div></section>
 <footer><div class="in"><h3>ร่างสำหรับคุยกัน</h3>
 <p>ผังอ้างอิง 5.50 × 5.00 ม. (27.50 ตร.ม.) ส่วนพื้นที่ในสัญญา 22 ตร.ม. ต้องวัดหน้างานและลองวงสวิงประตูก่อนใช้สั่งงานช่าง</p>
-<p>ตำแหน่งโต๊ะ เบาะ เคาน์เตอร์หลังบาร์ และของตกแต่งเป็นการประมาณจากคำอธิบายผังเดิม ลายมือ BENNY เป็นตัวแทนชั่วคราวก่อนโลโก้จริง</p></div></footer>
+<p>ตำแหน่งโต๊ะ ม้านั่ง และเคาน์เตอร์หลังบาร์วัดจากภาพผังเดิมโดยประมาณ ลายมือ BENNY เป็นตัวแทนชั่วคราวก่อนโลโก้จริง</p></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -115,120 +115,119 @@ const strokes=[];for(const [c,x,y,s] of WORD)for(const st of L[c])for(let k=0;k<
 document.querySelector('h1').innerHTML='<svg viewBox="-.1 -.15 4.3 1.4" aria-hidden="true"><g fill="none" stroke="#C8352B" stroke-width=".07" stroke-linecap="round" stroke-linejoin="round">'+strokes.map(s=>'<path d="M'+s.map(p=>p.map(n=>n.toFixed(3)).join(' ')).join('L')+'"/>').join('')+'</g></svg>';
 
 const SCH=[
-{n:'ฟ้านำ',c:[BLUE,RED,BUT],d:'บาร์และกรอบหน้าร้านฟ้า เบาะเหลืองเนย ประตูกับกันสาดแดง โทนสดใสและโปร่งที่สุด',wall:CRM,dado:BLUE,bar:BLUE,scal:BUT,top:CRM,f1:CRM,bench:BLUE,cush:BUT,table:RED,chair:BLUE,frame:BLUE,door:RED,awn:RED,shelf:RED,lamp:RED,fas:CRM,
- use:[['ฟ้า','บาร์ กรอบหน้าร้าน ผนังล่าง',BLUE,4],['ครีม','ผนัง พื้น ท็อปบาร์',CRM,3],['เหลืองเนย','เบาะ ขอบหยัก',BUT,2],['แดง','ประตู กันสาด โต๊ะ ชั้นโชว์',RED,1.5]]},
-{n:'เหลืองเนยนำ',c:[BUT,BLUE,RED],d:'ผนังเหลืองเนยทั้งร้าน บาร์ฟ้าเด่นขึ้นมา แดงเหลือเป็นจุดเล็ก ๆ โทนอุ่นเหมือนบ้านเพื่อน',wall:BUT,dado:BUT,bar:BLUE,scal:RED,top:CRM,f1:CRM,bench:CRM,cush:BLUE,table:CRM,chair:RED,frame:BUT,door:BLUE,awn:RED,shelf:BLUE,lamp:BLUE,fas:BUT,
- use:[['เหลืองเนย','ผนัง กรอบหน้าร้าน',BUT,4],['ฟ้า','บาร์ เบาะ ประตู ชั้นโชว์',BLUE,2.5],['ครีม','พื้น โต๊ะ ท็อปบาร์',CRM,2],['แดง','กันสาด ขอบหยัก เก้าอี้',RED,1.2]]},
-{n:'แดงนำ',c:[RED,BUT,BLUE],d:'บาร์และหน้าร้านแดง เห็นจากไกลชัดที่สุด ผนังครีมกับฟ้าอ่อนช่วยให้ไม่แน่น',wall:CRM,dado:SKY,bar:RED,scal:BUT,top:CRM,f1:CRM,bench:RED,cush:BLUE,table:BUT,chair:RED,frame:RED,door:BLUE,awn:BUT,shelf:BLUE,lamp:BUT,fas:CRM,
- use:[['แดง','บาร์ กรอบหน้าร้าน เก้าอี้',RED,3.5],['ครีม','ผนัง พื้น ท็อปบาร์',CRM,3],['ฟ้า','เบาะ ประตู ผนังล่างอ่อน',BLUE,2],['เหลืองเนย','กันสาด โต๊ะ ขอบหยัก',BUT,1.5]]}];
+{n:'ฟ้านำ',c:[BLUE,RED,BUT],d:'บาร์และกรอบกระจกฟ้า ม้านั่งเหลืองเนย ประตู กันสาด และชั้นโชว์แดง โทนสดใสและโปร่งที่สุด',wall:CRM,f1:CRM,bar:BLUE,sink:BUT,top:'#ffffff',trim:RED,acc:RED,bench:BUT,cA:RED,cB:BLUE,table:'#ffffff',frame:BLUE,door:RED,awn:RED,shelf:RED,
+ use:[['ครีม','ผนัง พื้น',CRM,4],['ฟ้า','บาร์ เคาน์เตอร์เครื่อง กรอบกระจก',BLUE,3],['เหลืองเนย','ม้านั่ง สตูล ตู้ซิงก์',BUT,2],['แดง','ประตู กันสาด ชั้นโชว์ เบาะ',RED,1.5]]},
+{n:'เหลืองเนยนำ',c:[BUT,BLUE,RED],d:'ตัวร้านเหลืองเนยทั้งหลัง บาร์และม้านั่งฟ้าเด่นขึ้นมา แดงเป็นจุดเล็ก ๆ โทนอุ่นเหมือนบ้านเพื่อน',wall:BUT,f1:CRM,bar:BLUE,sink:CRM,top:'#ffffff',trim:RED,acc:RED,bench:BLUE,cA:RED,cB:BUT,table:'#ffffff',frame:RED,door:BLUE,awn:RED,shelf:RED,
+ use:[['เหลืองเนย','ผนังในและนอก เบาะ',BUT,4],['ฟ้า','บาร์ ม้านั่ง ประตู',BLUE,2.5],['ครีม','พื้น ตู้ซิงก์',CRM,2],['แดง','กรอบกระจก กันสาด ชั้นโชว์',RED,1.3]]},
+{n:'แดงนำ',c:[RED,BUT,BLUE],d:'บาร์และกรอบหน้าร้านแดง เห็นจากไกลชัดที่สุด ผนังครีมช่วยให้ไม่แน่น',wall:CRM,f1:CRM,bar:RED,sink:BLUE,top:'#ffffff',trim:BLUE,acc:BUT,bench:BUT,cA:BLUE,cB:RED,table:'#ffffff',frame:RED,door:BLUE,awn:BUT,shelf:BLUE,
+ use:[['ครีม','ผนัง พื้น',CRM,3.5],['แดง','บาร์ เคาน์เตอร์เครื่อง กรอบกระจก',RED,3],['เหลืองเนย','ม้านั่ง สตูล กันสาด',BUT,2],['ฟ้า','ตู้ซิงก์ ประตู ชั้นโชว์',BLUE,1.5]]}];
 const VIEWS=[
-{n:'ทั้งร้าน',p:[-6.2,6.2,6.8],t:[.1,.6,0],f:34,d:'ประตูอยู่หน้าขวา เข้ามาแล้วถึงบาร์เลย ฝั่งซ้ายเป็นที่นั่งไม่ขวางทางเดิน'},
-{n:'หน้าบาร์',p:[-2.2,1.65,-.5],t:[1.2,1.12,-.42],f:62,d:'สั่งและจ่ายซ้าย รับกาแฟกลาง ตู้ขนมขวา ขอบบาร์หยักแบบก้อนเมฆ'},
-{n:'ทางเข้า',p:[1.3,1.7,7.6],t:[.1,1.4,0],f:42,d:'ประตูกับกันสาดบาง ๆ เป็นจุดที่ต้องเห็นก่อนจากข้างนอก'},
-{n:'ชั้นโชว์',p:[.75,1.5,2.25],t:[2.35,.72,.7],f:62,d:'ชั้นเปิดสองชั้นวางแก้วกับงานคราฟต์ หยิบดูได้ระหว่างรอ'},
-{n:'จากสวน',p:[7.4,1.9,4.3],t:[1.7,1.15,.6],f:42,d:'กระจกสูงถึงพื้นเปิดให้เห็นชั้นโชว์ เส้นบนตรงกับกระจกหน้าร้าน'},
-{n:'ด้านบน',p:[0,10.4,.02],t:[0,0,0],f:40}];
+{n:'หน้าบาร์',p:[1.1,1.75,3.6],t:[1.42,.92,0],f:46,d:'สั่งและจ่ายซ้าย รับกาแฟกลาง ตู้ขนมขวา'},
+{n:'ทางเข้า',o:1,p:[1.7,1.9,10.6],t:[0,1.45,2.5],f:30,d:'ประตูเดิมอยู่หน้าขวา กันสาดบางยาวตลอดแนวกระจก ป้ายอยู่ซ้าย'},
+{n:'ชั้นโชว์',p:[.75,1.55,2.75],t:[2.5,.66,.75],f:50,d:'ชั้นเปิดสองชั้นชิดปลายบาร์ ขนานกระจกฝั่งสวน'},
+{n:'ทั้งร้าน',p:[-12.9,13.3,12.9],t:[.05,.85,0],f:18.5,d:'เข้าประตูแล้วเดินตรงถึงบาร์ ไม่ผ่านที่นั่งฝั่งซ้าย ม้านั่งตัว L และโต๊ะด้านในรวม 7 ที่นั่ง'},
+{n:'จากสวน',o:1,p:[11,6,8.4],t:[.15,1.3,.1],f:28,d:'กระจกสูงจากพื้นใกล้เสาหน้าร้าน แนวบนตรงกับกระจกหน้า เห็นชั้นโชว์จากข้างนอก'},
+{n:'ด้านบน',p:[0,15,.02],t:[0,0,0],f:28}];
 $('views').innerHTML=VIEWS.map((v,i)=>`<button data-i="${i}">${v.n}</button>`).join('');
 $('schemes').innerHTML=SCH.map((s,i)=>`<button data-i="${i}"><span class="sw">${s.c.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${s.n}</button>`).join('');
 $('shots').innerHTML=VIEWS.slice(0,5).map(v=>`<figure><img alt="ภาพ 3 มิติ มุม${v.n}"><figcaption><h3>${v.n}</h3><p>${v.d}</p></figcaption></figure>`).join('');
 
 const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
-const S=new THREE.Scene();S.background=new THREE.Color(SKY);
+const S=new THREE.Scene();S.background=new THREE.Color('#FFFDF6');
 S.add(new THREE.HemisphereLight('#ffffff','#f6efe2',.88));
 const sun=new THREE.DirectionalLight('#fff4dc',.17);sun.position.set(-4,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
-Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7});sun.shadow.bias=-.0008;sun.shadow.normalBias=.02;S.add(sun);
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});sun.shadow.bias=-.0008;sun.shadow.normalBias=.02;S.add(sun);
 const M={},mat=k=>M[k]||(M[k]=new THREE.MeshLambertMaterial({color:k[0]==='#'?k:'#fff',side:THREE.DoubleSide}));
 const glass=new THREE.MeshBasicMaterial({color:'#e8f6ff',transparent:true,opacity:.2,depthWrite:false,side:THREE.DoubleSide});
-const line=new THREE.LineBasicMaterial({color:INK,transparent:true,opacity:.6});
-const G={};for(const k of ['front','back','left','garden','base'])S.add(G[k]=new THREE.Group());
+const line=new THREE.LineBasicMaterial({color:INK,transparent:true,opacity:.38});
+const G={};for(const k of ['front','back','backTop','left','curb','garden','roof','out','base'])S.add(G[k]=new THREE.Group());
 let g=G.base;
 const add=(geo,m,x,y,z,e=30)=>{const o=new THREE.Mesh(geo,m===glass?glass:mat(m));o.position.set(x,y,z);if(m!==glass){o.castShadow=o.receiveShadow=true}if(e)o.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,e),line));g.add(o);return o};
 // box from min corner to max corner, metres; x right, z toward the street
 const B=(m,x0,x1,y0,y1,z0,z1)=>add(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2);
 const C=(m,x,y,z,r,h,r2=r)=>add(new THREE.CylinderGeometry(r2,r,h,28),m,x,y+h/2,z);
-const scallop=(m,len,n,h,x,y,z,ry)=>{const s=new THREE.Shape(),r=len/n/2;s.moveTo(0,0);s.lineTo(0,-h);for(let i=0;i<n;i++)s.absarc(r*(2*i+1),-h,r,Math.PI,2*Math.PI,false);s.lineTo(len,0);s.lineTo(0,0);const o=add(new THREE.ExtrudeGeometry(s,{depth:.025,bevelEnabled:false,curveSegments:10}),m,x,y,z);o.rotation.y=ry;return o};
 const canvasTex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=8;return t};
 const plane=(t,w,h,x,y,z,ry,rx=0)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true}));o.position.set(x,y,z);o.rotation.set(rx,ry,0,'YXZ');g.add(o);return o};
-const star=(c,x,y,r,col,n=6,w=.32)=>{c.strokeStyle=col;c.lineWidth=r*w;c.lineCap='round';for(let i=0;i<n/2;i++){const a=i*2*Math.PI/n+.2;c.beginPath();c.moveTo(x-Math.cos(a)*r,y-Math.sin(a)*r);c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);c.stroke()}};
 const word=(c,x,y,s,col,lw=.075)=>{c.save();c.translate(x,y);c.scale(s,s);c.strokeStyle=col;c.lineWidth=lw;c.lineCap=c.lineJoin='round';for(const st of strokes){c.beginPath();st.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke()}c.restore()};
 const signT=canvasTex(1024,320,(c)=>word(c,40,40,232,RED));
-const cupDoodle=(c,x,y,s,col)=>{c.save();c.translate(x,y);c.scale(s,s);c.strokeStyle=col;c.lineWidth=.07;c.lineCap=c.lineJoin='round';c.beginPath();c.moveTo(-.6,-.2);c.lineTo(-.45,.6);c.quadraticCurveTo(0,.75,.42,.58);c.lineTo(.6,-.22);c.quadraticCurveTo(0,-.05,-.6,-.2);c.quadraticCurveTo(0,-.42,.6,-.22);c.stroke();c.beginPath();c.moveTo(.56,0);c.quadraticCurveTo(1,.0,.5,.4);c.stroke();for(const q of[-.25,.12]){c.beginPath();c.moveTo(q,-.5);c.quadraticCurveTo(q+.15,-.65,q,-.8);c.quadraticCurveTo(q-.12,-.95,q+.03,-1.1);c.stroke()}c.restore()};
-const poster=(bg,f)=>canvasTex(300,400,(c,w,h)=>{c.fillStyle=bg;c.fillRect(0,0,w,h);f(c)});
-const P1=poster(BUT,c=>{cupDoodle(c,140,230,105,RED);star(c,240,70,28,BLUE)}),P2=poster(BLUE,c=>{star(c,150,150,92,RED,8,.24);c.fillStyle=BUT;for(let i=0;i<5;i++){c.beginPath();c.arc(50+i*50,330+(i%2)*18,14,0,7);c.fill()}}),P3=poster(CRM,c=>{word(c,24,60,60,RED);cupDoodle(c,150,290,66,INK)});
 
-// ---------- ground, garden, floor
-B('#DDE9D2',-9,9,-.14,-.08,-8,9);B('#EFE6D2',-4,3.3,-.08,-.03,2.5,4.2);
-B('f1',-2.75,2.75,-.08,0,-2.5,2.5);
-for(const [x,z,r] of [[4.1,-1.6,.6],[4.7,-.8,.45],[4,-.3,.32],[5.2,-2.4,.8],[-3.6,1.5,.42],[4.6,1.2,.28]]){const o=add(new THREE.SphereGeometry(r,20,14),'#A9C99A',x,r*.75,z,0);o.scale.y=.9}
-for(const [x,z] of [[3.5,.9],[3.7,1.7],[3.35,2.2],[3.9,.5]]){C('#7FA873',x,-.08,z,.012,.34);add(new THREE.SphereGeometry(.07,12,8),z>1.5?RED:BUT,x,.3,z,0)}
-
-// ---------- walls (hidden when looked at from outside and above)
-g=G.back;B('wall',-2.75,2.75,0,2.8,-2.58,-2.5);B('dado',-2.75,2.75,0,.95,-2.5,-2.485);
-plane(P1,.54,.72,-2.05,1.75,-2.47,0);plane(P2,.54,.72,-1.3,1.82,-2.47,0);plane(P3,.54,.72,-.55,1.72,-2.47,0);
-const decoT=canvasTex(512,256,c=>{star(c,90,90,46,RED);star(c,300,170,34,BLUE);c.fillStyle=BUT;c.strokeStyle=INK;for(const[x,y,r]of[[200,70,22],[410,80,30],[440,200,16]]){c.beginPath();c.arc(x,y,r,0,7);c.fill()}});
-plane(decoT,1.6,.8,1.1,1.95,-2.47,0);
-g=G.left;B('wall',-2.83,-2.75,0,2.8,-2.58,2.5);B('dado',-2.75,-2.735,0,.95,-2.5,2.5);plane(signT,2,.625,-2.72,1.85,-.3,Math.PI/2);plane(decoT,1.4,.7,-2.72,1.9,1.55,Math.PI/2);
-g=G.garden;B('wall',2.75,2.83,0,2.8,-2.58,.65);B('dado',2.735,2.75,0,.95,-2.5,.65);B('fas',2.75,2.83,2.3,2.8,.65,2.5);B('frame',2.7,2.86,0,2.3,2.35,2.5);
-B('frame',2.74,2.84,0,2.3,.65,.7);B('frame',2.74,2.84,2.24,2.3,.7,2.35);B('frame',2.74,2.84,0,.05,.7,2.35);B('frame',2.76,2.82,.05,2.24,1.5,1.54);B(glass,2.785,2.795,.05,2.24,.7,2.35);
-plane(signT,1.35,.42,2.845,2.55,1.55,Math.PI/2);
-// shelves and menu behind the bar
-for(const y of [1.45,1.85])B(WOOD,2.5,2.75,y,y+.035,-1.6,.1);
-{const cs=[RED,BLUE,BUT,'#ffffff'];for(let i=0;i<11;i++){C(cs[i%4],2.62,1.485,-1.5+i*.15,.038,.09,.046);if(i%3)C(cs[(i+2)%4],2.62,1.885,-1.5+i*.15,.05,.05+(i%4)*.035,.05)}}
-g=G.front;B('fas',-2.83,2.75,2.3,2.8,2.5,2.58);B('dado',-2.75,1.1,0,.45,2.5,2.58);
-for(const x of[-2.83,-1.55,-.25,1.02])B('frame',x,x+.08,.45,2.3,2.49,2.59);B('frame',-2.83,1.1,.45,.51,2.47,2.61);B('frame',-2.83,1.1,2.24,2.3,2.49,2.59);B(glass,-2.75,1.02,.51,2.24,2.53,2.54);
-B('frame',1.1,1.2,0,2.3,2.48,2.6);B('frame',2.1,2.7,0,2.3,2.48,2.6);B('frame',1.2,2.1,2.16,2.3,2.49,2.59);
-plane(signT,1.55,.485,-.85,2.55,2.6,0);
-{const p=new THREE.Group();p.position.set(1.2,0,2.58);p.rotation.y=-1.15;S.remove(p);G.front.add(p);const k=g;g=p;B('door',0,.9,.02,.75,-.045,0);B('door',0,.1,.75,2.14,-.045,0);B('door',.8,.9,.75,2.14,-.045,0);B('door',.1,.8,2.02,2.14,-.045,0);B(glass,.1,.8,.75,2.02,-.03,-.02);B(BUT,.82,.86,.9,1.2,0,.05);g=k}
-B('awn',.95,2.8,2.32,2.37,2.58,3.2);scallop('awn',1.85,9,.05,.95,2.34,3.19,0);
-
-// ---------- bar, 2.40 m: POS 65 / pick-up 95 / pastry 80
+// ---------- helpers in plan metres: u from the left wall, v from the shop front, y up
+const U=(m,u0,u1,y0,y1,v0,v1)=>B(m,u0-2.75,u1-2.75,y0,y1,2.5-v1,2.5-v0),K=(m,u,y,v,r,h,r2)=>C(m,u-2.75,y,2.5-v,r,h,r2);
+const STEEL='#C9CFD3',DARK='#3A3532';
+const rod=(u0,y0,v0,u1,y1,v1,r=.012)=>{const a=new THREE.Vector3(u0-2.75,y0,2.5-v0),b=new THREE.Vector3(u1-2.75,y1,2.5-v1),o=add(new THREE.CylinderGeometry(r,r,a.distanceTo(b),8),STEEL,(a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2,0);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.sub(a).normalize());return o};
+{const s=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.1}));s.rotation.x=-Math.PI/2;s.position.y=-.16;s.receiveShadow=true;g.add(s)}
+B('#CFC8B8',-2.88,2.88,-.15,-.01,-2.63,2.63);U('f1',0,5.5,-.05,0,0,5);
+U('#CFC8B8',4.1,5.35,-.15,-.04,-.6,-.13);
+// ---------- shell. H = wall height, glass heads all at 2.35
+const H=3.05,T=.12;
+g=G.back;U('wall',-T,5.5+T,0,1.35,5,5+T);
+g=G.backTop;U('wall',-T,5.5+T,1.35,H,5,5+T);
+g=G.left;U('wall',-T,0,0,H,-T,5);
+g=G.curb;U('wall',-T,0,0,.14,-T,5);U('frame',.3,5.2,0,.03,-.09,-.03);U('wall',-T,.25,0,.14,-T,0);U('wall',5.28,5.5+T,0,.14,-T,0);
+g=G.garden;U('wall',5.5,5.5+T,0,H,2,5);U('wall',5.5,5.5+T,2.35,H,-T,2);U('wall',5.5,5.5+T,0,2.35,-T,.28);
+for(const v of[.28,1.94])U('frame',5.52,5.6,0,2.35,v,v+.06);U('frame',5.52,5.6,2.29,2.35,.34,1.94);U('frame',5.52,5.6,0,.06,.34,1.94);U(glass,5.555,5.565,.06,2.29,.34,1.94);
+g=G.front;U('wall',-T,5.5+T,2.35,H,-T,0);U('wall',-T,.25,0,2.35,-T,0);U('wall',5.28,5.5+T,0,2.35,-T,0);
+for(const u of[.25,1.52,2.8])U('frame',u,u+.07,0,2.35,-.09,-.02);U('frame',.25,4.12,2.28,2.35,-.09,-.02);U('frame',.25,4.12,0,.07,-.09,-.02);U(glass,.32,4.1,.07,2.28,-.06,-.05);
+for(const u of[4.1,5.18])U('door',u,u+.1,0,2.35,-.1,-.02);U('door',4.2,5.18,2.25,2.35,-.1,-.02);U('door',4.2,5.18,0,.1,-.1,-.02);U(glass,4.2,5.18,.1,2.25,-.06,-.05);
+U('awn',5.08,5.11,.75,1.55,-.17,-.14);for(const y of[.85,1.42])U('awn',5.08,5.11,y,y+.03,-.15,-.09);
+U('awn',.05,5.42,2.4,2.45,-.85,-T);
+plane(signT,1.15,.36,-1.85,2.74,2.625,0);
+g=G.roof;U('wall',-T,5.5+T,H-.02,H+.02,-T,5+T);
+for(const a of[[-T-.02,5.5+T+.02,-T-.02,-T+.05],[-T-.02,5.5+T+.02,5+T-.05,5+T+.02],[-T-.02,-T+.05,-T,5+T],[5.5+T-.05,5.5+T+.02,-T,5+T]])U('frame',a[0],a[1],H-.02,H+.1,a[2],a[3]);
+// garden bed and pots
+g=G.out;U('#CFC8B8',-.15,.95,-.15,-.04,-.65,-.13);
+const leafG=(()=>{const s=new THREE.Shape();s.moveTo(0,0);s.quadraticCurveTo(.09,.16,0,.42);s.quadraticCurveTo(-.09,.16,0,0);return new THREE.ShapeGeometry(s,6)})();
+const plant=(u,v,y,h,n,s,flat)=>{if(!flat)K('#6E9A62',u,y,v,.012,h);for(let i=0;i<n;i++){const o=add(leafG,i%2?'#7FAE72':'#5F8F58',u-2.75,flat?y:y+h*(.3+.7*i/n),2.5-v,0);o.scale.setScalar(s*(.8+(i%3)*.15));o.rotation.set(flat?.35+(i%3)*.22:.55+(i*5%4)*.24,i*2.4,0,'YXZ')}};
+for(let i=0;i<4;i++){U('#CFC8B8',5.66,6.02,-.15,.1,2.35+i*.65,2.98+i*.65);U('#7A5138',5.69,5.99,.1,.115,2.38+i*.65,2.95+i*.65)}
+for(let i=0;i<8;i++){plant(5.8+(i%2)*.1,2.5+i*.32,.1,.85+(i*7%5)*.13,11,1.05,0);plant(5.88,2.42+i*.32,.1,0,6,.55,1)}
+for(const[u,v,r,h,s,c]of[[.2,-.4,.17,.36,1.35,'#ffffff'],[.62,-.3,.12,.24,.9,BLUE],[.42,-.55,.09,.17,.6,RED]]){K(c,u,-.04,v,r*.8,h,r);K('#7A5138',u,h-.05,v,r*.9,.012);plant(u,v,h-.04,0,11,s,1)}
+// ---------- bar 2.40 m, parallel to the shop front: order 65 / pick-up 95 / pastry 80
 g=G.base;
-B('bar',.7,1.22,0,.98,-1.6,0);B('top',.65,1.25,.98,1.03,-1.62,0);B('bar',.7,1.22,0,.5,0,.8);B('top',.67,1.25,.5,.54,0,.8);
-scallop('scal',2.4,12,.05,.665,.98,-1.6,-Math.PI/2).scale.set(1,1,1);
-{const o=g.children[g.children.length-1];o.scale.x=1.6/2.4}
-B(INK,.69,.7,0,.06,-1.6,.8);
-{const t=canvasTex(512,256,c=>{star(c,80,120,44,RED);star(c,410,130,38,BUT);c.fillStyle='#fff';for(const[x,y]of[[180,70],[250,170],[320,80]]){c.beginPath();c.arc(x,y,17,0,7);c.fill()}});plane(t,1.3,.6,.693,.44,-.8,-Math.PI/2)}
-B(glass,.7,1.22,.54,1.32,.02,.78);B('top',.68,1.24,1.32,1.36,0,.8);for(const z of[.02,.76])for(const x of[.7,1.2])B('scal',x,x+.02,.54,1.32,z,z+.02);B('#ffffff',.72,1.2,.92,.935,.04,.76);
-for(let i=0;i<4;i++){const o=add(new THREE.TorusGeometry(.05,.026,10,20),i%2?RED:'#E8B873',.86,.965,.13+i*.18,0);o.rotation.x=Math.PI/2;const q=add(new THREE.TorusGeometry(.05,.03,8,14,Math.PI),'#D9964A',1.05,.965,.1+i*.18,0);q.rotation.x=Math.PI/2}
-C('#ffffff',.93,.545,.22,.12,.02);C(BUT,.93,.565,.22,.1,.1);C(RED,.93,.665,.22,.025,.03);C('#ffffff',.93,.545,.56,.12,.02);C(BLUE,.93,.565,.56,.1,.1);C('#ffffff',.93,.665,.56,.025,.03);
-// POS, pick-up tray
-{const o=B(INK,-.13,.13,-.09,.09,-.01,.01);o.position.set(1.02,1.19,-1.3);o.rotation.set(0,Math.PI/2,0);C('#ffffff',1.02,1.03,-1.3,.06,.07)}
-B(BUT,.72,.8,1.03,1.05,-1.36,-1.2);
-B(WOOD,.74,1.1,1.03,1.055,-.78,-.28);for(const[x,z,c]of[[.85,-.66,RED],[1,-.54,'#ffffff'],[.85,-.4,BLUE]]){C(c,x,1.055,z,.032,.1,.045);C('#7A4A2B',x,1.152,z,.036,.005)}
-C('#ffffff',1.05,1.03,-.12,.035,.13,.035);for(let i=0;i<3;i++){const f=add(new THREE.SphereGeometry(.035,10,8),[RED,BUT,BLUE][i],1.05+(i-1)*.05,1.25+i%2*.05,-.12,0);C('#7FA873',1.05+(i-1)*.03,1.15,-.12,.005,.09)}
-// back counter, machine, grinder
-B('bar',2.17,2.74,0,.88,-1.6,.8);B('top',2.14,2.74,.88,.92,-1.6,.8);
-B('#ffffff',2.24,2.68,.98,1.3,-1.05,-.4);B('scal',2.22,2.7,1.3,1.34,-1.07,-.38);for(const z of[-1,-.5])B(INK,2.3,2.6,.92,.98,z,z+.05);for(const z of[-.9,-.58]){C(INK,2.2,1.08,z,.035,.05);B(WOOD,2.05,2.2,1.09,1.11,z-.012,z+.012)}
-B(RED,2.32,2.52,.92,1.22,-1.38,-1.2);C(glass,2.42,1.22,-1.29,.05,.15,.09);
-// display shelf 75 x 20 x 80 along the garden glass
-for(const y of[.06,.4,.76])B('shelf',2.49,2.69,y,y+.04,.85,1.6);B('shelf',2.49,2.69,0,.8,.85,.875);B('shelf',2.49,2.69,0,.8,1.575,1.6);
-{const cs=['#ffffff',BUT,BLUE,RED];for(let i=0;i<5;i++)C(cs[i%4],2.59,.8,.95+i*.135,.036,.08+(i%2)*.03,.045);for(let i=0;i<4;i++)C(cs[(i+1)%4],2.59,.44,.97+i*.16,.05,.07+(i%3)*.06,.035+(i%2)*.02);for(let i=0;i<3;i++)add(new THREE.SphereGeometry(.07,14,10),cs[(i+2)%4],2.59,.17,1+i*.22,0)}
-// ---------- L bench, tables, chairs = 7 seats
-B('bench',-2.75,-.35,0,.4,-2.5,-2);B('bench',-2.75,-2.25,0,.4,-2,1.35);B('cush',-2.73,-.37,.4,.47,-2.48,-1.99);B('cush',-2.73,-2.24,.4,.47,-1.99,1.33);
-for(const[x,z,r,c]of[[-1.7,-2.33,0,BUT],[-2.58,-.55,1.57,BLUE],[-2.58,.95,1.57,CRM]]){const o=add(new THREE.BoxGeometry(.38,.34,.12),c,x,.65,z);o.rotation.set(-.2,r,0,'YXZ')}
-for(const[x,z,r]of[[-1.85,-1.52,.28],[-.75,-1.55,.28],[-1.85,0,.28],[-1.9,.95,.22]]){C(INK,x,0,z,.16,.02);C(INK,x,.02,z,.022,.7);C('table',x,.72,z,r,.035)}
-for(const[x,z,a]of[[-.75,-.95,0],[-1.23,0,Math.PI/2]]){C('chair',x,.43,z,.18,.045);for(let i=0;i<4;i++){const t=i*Math.PI/2+.78;C(WOOD,x+Math.cos(t)*.13,0,z+Math.sin(t)*.13,.014,.43)}const o=add(new THREE.TorusGeometry(.16,.018,8,20,Math.PI),'chair',x+Math.sin(a)*.14,.6,z+Math.cos(a)*.14,0);o.rotation.y=a;for(const s of[-.16,.16])C('chair',x+Math.sin(a)*.14+Math.cos(a)*s,.45,z+Math.cos(a)*.14-Math.sin(a)*s,.016,.16)}
-for(const[x,z,c]of[[-1.8,-1.55,'#ffffff'],[-.7,-1.6,RED],[-1.88,.05,BLUE]]){C('#ffffff',x,.755,z,.07,.01);C(c,x,.765,z,.032,.07,.042)}
-// lamps
-for(const[x,z]of[[.95,-1.3],[.95,-.5],[-1.85,-1.5],[-1.85,.2]]){C(INK,x,2.1,z,.006,.7);const o=add(new THREE.SphereGeometry(.17,24,12,0,Math.PI*2,0,Math.PI/2),'lamp',x,1.97,z,0);const b=new THREE.Mesh(new THREE.SphereGeometry(.07,14,10),new THREE.MeshBasicMaterial({color:'#FFF1A8'}));b.position.set(x,1.96,z);g.add(b)}
-// street sign
-{const t=canvasTex(300,420,c=>{c.fillStyle=CRM;c.fillRect(0,0,300,420);word(c,28,50,60,RED);c.fillStyle=INK;c.font='600 30px Mali,sans-serif';c.textAlign='center';['Coffee,','Objects','& People.'].forEach((s,i)=>c.fillText(s,150,195+i*44));star(c,150,355,30,BLUE)});
-const o=add(new THREE.BoxGeometry(.5,.78,.03),RED,-.1,.39,3.35);o.rotation.x=-.2;const p=plane(t,.43,.66,-.1,.4,3.369,0,-.2)}
+for(const[a,b]of[[3.1,3.75],[3.75,4.7],[4.7,5.5]])U('bar',a,b,0,.86,2.02,2.58);U('top',3.08,5.5,.86,.9,1.99,2.61);
+U(DARK,3.32,3.52,.9,.915,2.24,2.4);U(DARK,3.4,3.44,.9,1.05,2.3,2.33);{const o=add(new THREE.BoxGeometry(.32,.22,.025),DARK,3.42-2.75,1.12,2.5-2.32);o.rotation.x=.2}U(DARK,3.62,3.73,.9,.95,2.18,2.33);
+U(WOOD,3.98,4.42,.9,.92,2.12,2.42);for(const[u,v,c]of[[4.1,2.24,'#ffffff'],[4.3,2.3,RED]]){K('#ffffff',u,.92,v,.065,.01);K(c,u,.93,v,.032,.06,.042);K('#7A4A2B',u,.988,v,.036,.004)}
+U(WOOD,4.76,5.4,.9,.94,2.08,2.5);U(glass,4.78,5.38,.94,1.22,2.1,2.48);for(const u of[4.77,5.37])for(const v of[2.09,2.47])U('trim',u,u+.015,.94,1.23,v,v+.015);for(const v of[2.09,2.47])U('trim',4.77,5.385,1.22,1.235,v,v+.015);for(const u of[4.77,5.37])U('trim',u,u+.015,1.22,1.235,2.09,2.485);
+for(let i=0;i<8;i++){const u=4.88+(i%4)*.13,v=2.19+(i>>2)*.18;K(i%3?'#B5713C':RED,u,.94,v,.035,.05,.045);if(!(i%3))K('#ffffff',u,.99,v,.02,.02)}
+// machine counter on the back wall, open to the barista side
+U('bar',3.12,3.78,0,.86,3.52,5);U('top',3.09,3.81,.86,.9,3.49,5);
+U(STEEL,3.2,3.7,.96,1.28,3.62,4.22);U('acc',3.18,3.72,1.28,1.32,3.6,4.24);U(DARK,3.7,3.74,1.08,1.2,3.66,4.18);U(STEEL,3.66,3.84,.96,.99,3.64,4.2);for(const u of[3.24,3.62])for(const v of[3.66,4.14])U(DARK,u,u+.04,.9,.96,v,v+.04);
+for(const v of[3.78,4.06]){K(DARK,3.78,1.05,v,.035,.05);U(WOOD,3.8,3.94,1.06,1.08,v-.012,v+.012)}for(let i=0;i<6;i++)K([BLUE,'#ffffff',RED][i%3],3.32+(i%2)*.17,1.32,3.74+(i>>1)*.17,.03,.06,.038);
+for(const v of[4.42,4.7]){U(DARK,3.34,3.54,.9,.95,v-.09,v+.09);U(DARK,3.36,3.48,.95,1.2,v-.07,v+.07);K('#6B4430',3.44,1.2,v,.045,.15,.08);K(DARK,3.44,1.35,v,.082,.03)}
+// sink counter on the garden-side wall
+for(let i=0;i<3;i++){U('sink',4.92,5.5,.06,.86,3+i*.65,3.65+i*.65);U(STEEL,4.895,4.915,.72,.74,3.2+i*.65,3.45+i*.65)}U(DARK,4.97,5.5,0,.06,3,4.95);U('top',4.89,5.5,.86,.9,2.97,4.97);
+U(STEEL,5.0,5.36,.9,.908,3.2,3.75);U('#8B959B',5.03,5.33,.905,.912,3.23,3.72);rod(5.42,.9,3.48,5.42,1.2,3.48);rod(5.42,1.2,3.48,5.25,1.2,3.48);rod(5.25,1.2,3.48,5.25,1.12,3.48);
+for(const[u,v]of[[5.22,4],[5.3,4.16]]){K('#ffffff',u,.9,v,.055,.13);K(WOOD,u,1.03,v,.057,.025)}K('acc',5.1,.9,4.12,.04,.09,.05);
+U(DARK,5.1,5.38,.9,.93,4.5,4.78);U(DARK,5.28,5.38,.93,1.3,4.5,4.78);U(DARK,5.1,5.38,1.26,1.36,4.5,4.78);K('acc',5.19,.93,4.64,.06,.14,.075);K('#ffffff',5.19,1.12,4.64,.03,.1,.075);
+// display shelf 75 x 20 x 80, long side along the garden glass, touching the bar
+for(const y of[.26,.77])U('shelf',5.16,5.36,y,y+.03,1.2,1.95);for(const u of[5.18,5.34])for(const v of[1.22,1.93])rod(u,0,v,u,.77,v);for(const v of[1.22,1.93])rod(5.18,.1,v,5.34,.1,v,.008);
+for(const[v,c]of[[1.82,'#ffffff'],[1.66,BUT]]){U(c,5.21,5.31,.8,1,v-.06,v+.06);U(RED,5.205,5.21,.86,.93,v-.035,v+.035)}K(BLUE,5.26,.8,1.4,.045,.09);K(RED,5.26,.29,1.82,.045,.09);K(BLUE,5.26,.29,1.62,.045,.09);K('#ffffff',5.26,.29,1.38,.04,.06,.08);
+// ---------- seats: 4 stools at two joined tables + 3 on the L bench = 7
+for(const u of[.55,1.26]){U('table',u,u+.69,.71,.74,3.3,3.9);for(const a of[u+.04,u+.65])for(const v of[3.34,3.86])rod(a,0,v,a,.71,v);for(const v of[3.34,3.86])rod(u+.04,.62,v,u+.65,.62,v,.008)}
+const seat=(c,u,v,y)=>K(c,u,y,v,.145,.025);
+for(const[u,v,c]of[[.86,2.9,'cB'],[1.62,2.9,'cA'],[.86,4.27,'cA'],[1.62,4.27,'cB']]){U('bench',u-.23,u+.23,.4,.44,v-.21,v+.21);for(const a of[-.19,.19])for(const b of[-.17,.17])rod(u+a,0,v+b,u+a,.4,v+b);seat(c,u,v,.44)}
+U('bench',.05,.45,.4,.44,.5,2.3);U('bench',.05,2.4,.4,.44,.06,.48);
+for(const[a,b]of[[.09,.54],[.41,.54],[.09,1.4],[.41,1.4],[.09,2.26],[.41,2.26],[.09,.1],[.09,.44],[1.2,.1],[1.2,.44],[2.36,.1],[2.36,.44]])rod(a,0,b,a,.4,b);
+rod(.09,.33,.54,.09,.33,2.26,.009);rod(.41,.33,.54,.41,.33,2.26,.009);rod(.09,.33,.44,2.36,.33,.44,.009);rod(.09,.33,.1,2.36,.33,.1,.009);
+seat('cB',.25,1.72,.44);seat('cA',.82,.27,.44);seat('cB',1.78,.27,.44);
+for(const[u,v]of[[.85,1.86],[.9,.92],[1.85,.92]]){K(STEEL,u,0,v,.13,.015);rod(u,.015,v,u,.7,v,.018);K('table',u,.7,v,.21,.025)}
+const cup=(u,v,y,c)=>{K('#ffffff',u,y,v,.06,.01);K(c,u,y+.01,v,.028,.055,.038);K('#7A4A2B',u,y+.063,v,.032,.004)};
+cup(.85,1.86,.725,RED);cup(.9,.92,.725,BLUE);cup(1.85,.92,.725,'#ffffff');cup(.72,3.6,.74,BLUE);cup(.9,3.48,.74,'#ffffff');cup(1.02,3.66,.74,RED);cup(1.75,3.68,.74,'#ffffff');
+K(RED,1.5,.74,3.68,.03,.06,.04);plant(1.5,3.68,.79,0,8,.3,1);
 
 // ---------- controls
-const cam=new THREE.PerspectiveCamera(40,1,.05,60),oc=new THREE.OrbitControls(cam,R.domElement);
-oc.enablePan=false;oc.maxPolarAngle=1.54;oc.minDistance=.6;oc.maxDistance=20;
+const cam=new THREE.PerspectiveCamera(40,1,.1,80),oc=new THREE.OrbitControls(cam,R.domElement);
+oc.enablePan=false;oc.maxPolarAngle=1.54;oc.minDistance=.6;oc.maxDistance=36;
 const st=$('stage');st.prepend(R.domElement);$('msg').remove();
-let vi=0,si=0,ang=38;
+let vi=3,si=0,ang=18;
 const fit=(c,f,a,w)=>{const h=2*Math.atan(Math.tan(f*Math.PI/360)*(w||1.5)/a)*180/Math.PI;c.fov=a<(w||1.5)?Math.min(h,82):f;c.aspect=a;c.updateProjectionMatrix()};
-const cull=c=>{const p=c.position,hi=p.y>2.9;G.front.visible=!(hi&&p.z>2.5);G.back.visible=!(p.z<-2.5);G.left.visible=!(p.x<-2.75);G.garden.visible=!(hi&&p.x>2.75)};
-const draw=()=>{cull(cam);R.shadowMap.needsUpdate=true;R.render(S,cam)};
-const size=()=>{const w=st.clientWidth,h=st.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(w,h,false);fit(cam,ang,w/h,vi===0||vi===5?1.15:1.3);draw()};
+const cull=(c,o)=>{const p=c.position,hi=p.y>2.9,inF=o||p.z<2.5,inL=o||p.x>-2.75;G.roof.visible=!!o;G.out.visible=!!o;G.front.visible=inF&&(o||!hi);G.left.visible=inL&&(o||!hi);G.garden.visible=o||!(p.x>2.75);G.back.visible=o||p.z>-2.5;G.backTop.visible=G.back.visible&&(o||!hi)};
+const draw=()=>{cull(cam,VIEWS[vi].o);R.shadowMap.needsUpdate=true;R.render(S,cam)};
+const size=()=>{const w=st.clientWidth,h=st.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(w,h,false);fit(cam,ang,w/h,vi===3||vi===5?1.24:vi===2?1.1:1.36);draw()};
 const go=i=>{vi=i;const v=VIEWS[i];ang=v.f;cam.position.set(...v.p);oc.target.set(...v.t);oc.update();size();mark('views',i)};
 const mark=(id,i)=>[...$(id).children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
-const shots=()=>{const c=new THREE.PerspectiveCamera(40,1.5,.05,60),im=document.querySelectorAll('#shots img');R.setPixelRatio(1);
- VIEWS.slice(0,5).forEach((v,i)=>{const w=i?900:1400,h=i?600:700;R.setSize(w,h,false);fit(c,v.f,w/h,1.4);c.position.set(...v.p);c.lookAt(...v.t);cull(c);R.shadowMap.needsUpdate=true;R.render(S,c);im[i].src=R.domElement.toDataURL('image/jpeg',.88)});size()};
+const shots=()=>{const c=new THREE.PerspectiveCamera(40,1.5,.1,80),im=document.querySelectorAll('#shots img');R.setPixelRatio(1);
+ VIEWS.slice(0,5).forEach((v,i)=>{const w=i===3?1400:900,h=i===3?700:600;R.setSize(w,h,false);fit(c,v.f,w/h,1.4);c.position.set(...v.p);c.lookAt(...v.t);cull(c,v.o);R.shadowMap.needsUpdate=true;R.render(S,c);im[i].src=R.domElement.toDataURL('image/jpeg',.88)});size()};
 const paint=i=>{si=i;const s=SCH[i];for(const k in M)if(s[k])M[k].color.set(s[k]);mark('schemes',i);$('sdesc').textContent=s.d;$('ctitle').textContent='สีไหนอยู่ตรงไหน แบบ'+s.n;
  $('pal').innerHTML=s.use.map(([n,t,c,f])=>`<div style="flex:${f};background:${c};color:${c===RED?'#fff':INK}">${n}<small>${t}</small></div>`).join('');shots()};
 $('views').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
@@ -236,7 +235,7 @@ $('schemes').onclick=e=>{const b=e.target.closest('button');if(b)paint(+b.datase
 const zoom=k=>{cam.position.sub(oc.target).multiplyScalar(k).add(oc.target);oc.update();draw()};
 $('zin').onclick=()=>zoom(.85);$('zout').onclick=()=>zoom(1.18);
 oc.addEventListener('change',draw);
-go(0);paint(0);
+go(3);paint(0);
 const stageObs=new ResizeObserver(size);stageObs.observe(st);
 }
 </script></body></html>
