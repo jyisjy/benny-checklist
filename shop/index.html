@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<title>BENNY ผัง 2 เวอร์ชันสีร้าน</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600&family=Mali:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#8EC5E8;--sky:#CFE7F5;--red:#C8352B;--butter:#F3E58A;--cream:#FBF4E1;--ink:#3B2A1E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Anuphan,"Noto Sans Thai",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mali,Anuphan,sans-serif;font-weight:700;line-height:1.25;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,5vw,38px)}h3{font-size:20px}p{margin:0;max-width:62ch}
+.in{max-width:1160px;margin:auto;padding:0 18px}
+button{font:600 15px/1.2 Anuphan,sans-serif;color:var(--ink);min-height:44px;border:2px solid var(--ink);border-radius:22px;background:#fff;padding:0 16px;cursor:pointer;white-space:nowrap}
+button[aria-pressed=true]{background:var(--red);color:#fff}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--butter);padding:14px 0 12px}
+header .in{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+h1{color:var(--red);font-size:44px}h1 svg{display:block;height:66px;width:auto;overflow:visible}
+#stage{position:relative;height:min(64vh,640px);min-height:380px;background:var(--sky)}
+#stage canvas{display:block;width:100%;height:100%}
+#zoom{position:absolute;right:14px;bottom:14px;display:grid;gap:8px}
+#zoom button{width:46px;padding:0;font-size:22px}
+#msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
+.bar{background:var(--butter);padding:14px 0 18px}
+.row{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px}
+.row button{flex:none}
+.bar b{display:block;margin-top:6px}
+.sw{display:inline-flex;margin-right:8px;vertical-align:-3px}.sw i{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--ink);margin-right:-5px}
+</style>
+<header><div class="in"><h1 aria-label="BENNY">BENNY</h1><p><strong>ผัง 2 ปรับ ใส่สีร้านแล้ว</strong><br>บาร์ขวา 2.40 ม. · 7 ที่นั่ง</p></div></header>
+<div id="stage"><div id="msg">กำลังโหลดโมเดล…</div><div id="zoom"><button id="zin" aria-label="ซูมเข้า">+</button><button id="zout" aria-label="ซูมออก">−</button></div></div>
+<div class="bar"><div class="in">
+<div class="row" id="views"></div>
+<b>ลองสลับสี</b>
+<div class="row" id="schemes"></div>
+<p id="sdesc"></p>
+<p style="font-size:14px;margin-top:6px">ลากเพื่อหมุน ใช้สองนิ้วเพื่อซูม กดชื่อมุมเดิมเพื่อกลับมุมเริ่มต้น</p>
+</div></div>
+
+<style>
+.sec{padding:48px 0}
+#shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px;margin-top:22px}
+#shots figure{margin:0}#shots figure:first-child{grid-column:1/-1}
+#shots img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border:2px solid var(--ink);border-radius:18px;background:var(--sky)}
+#shots figure:first-child img{aspect-ratio:2/1}
+figcaption{padding-top:10px}
+@media(max-width:680px){#shots{grid-template-columns:minmax(0,1fr)}#shots figure:first-child img{aspect-ratio:3/2}}
+</style>
+<section class="sec"><div class="in"><h2>ห้ามุมของร้าน</h2><div id="shots"></div></div></section>
+
+<style>
+#plan{background:var(--blue)}
+#plan .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center}
+#plan svg{width:100%;height:auto;display:block;background:var(--cream);border:2px solid var(--ink);border-radius:18px}
+#plan text{font:600 15px Anuphan,sans-serif;fill:var(--ink)}
+#plan ul{padding-left:20px;margin:14px 0 0}#plan li{margin-bottom:8px}
+@media(max-width:760px){#plan .in{grid-template-columns:minmax(0,1fr)}#plan text{font-size:18px}}
+</style>
+<section class="sec" id="plan"><div class="in">
+<svg viewBox="-50 -50 690 690" role="img" aria-label="ผังร้านจากด้านบน บาร์อยู่ขวา ที่นั่งอยู่ซ้าย ประตูหน้าขวา">
+<g stroke="#3B2A1E" stroke-width="2.5">
+<rect width="550" height="500" fill="#fff"/>
+<path d="M0 0H240V50H50V385H0Z" fill="#F3E58A"/>
+<g fill="#C8352B"><circle cx="90" cy="98" r="28"/><circle cx="200" cy="95" r="28"/><circle cx="90" cy="250" r="28"/><circle cx="85" cy="345" r="22"/></g>
+<g fill="#8EC5E8"><circle cx="200" cy="155" r="18"/><circle cx="152" cy="250" r="18"/></g>
+<rect x="340" y="90" width="60" height="65" fill="#8EC5E8"/><rect x="340" y="155" width="60" height="95" fill="#8EC5E8"/><rect x="340" y="250" width="60" height="80" fill="#F3E58A"/>
+<rect x="490" y="90" width="60" height="240" fill="#CFE7F5"/><rect x="524" y="335" width="20" height="75" fill="#C8352B"/>
+</g>
+<g fill="none" stroke="#3B2A1E" stroke-width="9"><path d="M395 500H375M0 500V0H550V315M550 485V500H485"/></g>
+<g stroke="#4B9ACB" stroke-width="7"><path d="M0 500H375M550 315V485"/></g>
+<path d="M395 500V590A90 90 0 0 0 485 500" fill="none" stroke="#C8352B" stroke-width="3" stroke-dasharray="7 6"/>
+<g fill="#3B2A1E"><circle cx="100" cy="25" r="5"/><circle cx="25" cy="110" r="5"/><circle cx="200" cy="25" r="5"/><circle cx="200" cy="155" r="5"/><circle cx="25" cy="250" r="5"/><circle cx="152" cy="250" r="5"/><circle cx="25" cy="345" r="5"/></g>
+<g text-anchor="end"><text x="330" y="128">สั่ง/จ่าย 65</text><text x="330" y="208">รับกาแฟ 95</text><text x="330" y="295">ตู้ขนม 80</text></g>
+<text x="514" y="378" text-anchor="end">ชั้นโชว์</text>
+<text x="445" y="215" text-anchor="middle">หลังบาร์</text>
+<text x="275" y="-18" text-anchor="middle">5.50 ม.</text>
+<text x="-22" y="250" text-anchor="middle" transform="rotate(-90 -22 250)">5.00 ม.</text>
+<text x="582" y="400" text-anchor="middle" transform="rotate(90 582 400)">กระจกฝั่งสวน 1.70 ม.</text>
+<text x="185" y="532" text-anchor="middle">กระจกหน้าร้าน</text><text x="497" y="560">ประตู</text>
+</svg>
+<div><h2>ผังเดิม แค่เปลี่ยนสี</h2>
+<ul><li>จากฝั่งลูกค้า: สั่งและจ่ายซ้าย รับกาแฟกลาง ตู้ขนมขวา</li><li>เบาะตัว L กับโต๊ะอยู่ซ้าย จุดสีน้ำตาลคือ 7 ที่นั่ง</li><li>ชั้นโชว์ 75 × 20 × 80 ซม. ขนานกระจก มองเห็นจากสวน</li><li>กระจกหลังบาร์ปิดทึบ เส้นบนกระจกสวนตรงกับหน้าร้าน</li></ul></div>
+</div></section>
+
+<style>
+#col{background:var(--cream)}
+.pal{display:flex;margin:20px 0 0;border:2px solid var(--ink);border-radius:18px;overflow:hidden}
+.pal div{padding:70px 14px 12px;font-weight:600;line-height:1.35}
+.pal small{display:block;font-size:13px;font-weight:400}
+footer{background:var(--red);color:#fff;padding:32px 0 40px}footer p+p{margin-top:10px}
+@media(max-width:600px){.pal{flex-direction:column}.pal div{padding:16px;flex:none!important}}
+</style>
+<section class="sec" id="col"><div class="in"><h2 id="ctitle"></h2><div class="pal" id="pal"></div></div></section>
+<footer><div class="in"><h3>ร่างสำหรับคุยกัน</h3>
+<p>ผังอ้างอิง 5.50 × 5.00 ม. (27.50 ตร.ม.) ส่วนพื้นที่ในสัญญา 22 ตร.ม. ต้องวัดหน้างานและลองวงสวิงประตูก่อนใช้สั่งงานช่าง</p>
+<p>ตำแหน่งโต๊ะ เบาะ เคาน์เตอร์หลังบาร์ และของตกแต่งเป็นการประมาณจากคำอธิบายผังเดิม ลายมือ BENNY เป็นตัวแทนชั่วคราวก่อนโลโก้จริง</p></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), INK='#3B2A1E',BLUE='#8EC5E8',SKY='#CFE7F5',RED='#C8352B',BUT='#F3E58A',CRM='#FBF4E1',WOOD='#E2BC85';
+// ---------- placeholder hand-drawn lettering, shared by the header and the shop sign
+const L={B:[[[0,0],[.05,1]],[[0,.04],[.55,.08],[.6,.36],[.08,.48]],[[.08,.48],[.72,.56],[.68,.92],[.03,1]]],
+E:[[[.05,0],[0,1]],[[.05,.03],[.62,0]],[[.02,.5],[.5,.46]],[[0,1],[.66,.94]]],
+N:[[[0,1],[.06,0]],[[.06,0],[.6,.98]],[[.6,.98],[.66,.02]]],Y:[[[0,0],[.36,.5]],[[.74,0],[.36,.5],[.2,1.08]]]};
+const WORD=[['B',0,.05,1],['E',.86,-.06,.92],['N',1.62,.12,.98],['N',2.44,-.08,1.06],['Y',3.28,.06,1]];
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647-.5;
+const strokes=[];for(const [c,x,y,s] of WORD)for(const st of L[c])for(let k=0;k<3;k++)strokes.push(st.map(p=>[x+p[0]*s+rnd()*.075,y+p[1]*s+rnd()*.075]));
+document.querySelector('h1').innerHTML='<svg viewBox="-.1 -.15 4.3 1.4" aria-hidden="true"><g fill="none" stroke="#C8352B" stroke-width=".07" stroke-linecap="round" stroke-linejoin="round">'+strokes.map(s=>'<path d="M'+s.map(p=>p.map(n=>n.toFixed(3)).join(' ')).join('L')+'"/>').join('')+'</g></svg>';
+
+const SCH=[
+{n:'ฟ้านำ',c:[BLUE,RED,BUT],d:'บาร์และกรอบหน้าร้านฟ้า เบาะเหลืองเนย ประตูกับกันสาดแดง โทนสดใสและโปร่งที่สุด',wall:CRM,dado:BLUE,bar:BLUE,scal:BUT,top:CRM,f1:CRM,bench:BLUE,cush:BUT,table:RED,chair:BLUE,frame:BLUE,door:RED,awn:RED,shelf:RED,lamp:RED,fas:CRM,
+ use:[['ฟ้า','บาร์ กรอบหน้าร้าน ผนังล่าง',BLUE,4],['ครีม','ผนัง พื้น ท็อปบาร์',CRM,3],['เหลืองเนย','เบาะ ขอบหยัก',BUT,2],['แดง','ประตู กันสาด โต๊ะ ชั้นโชว์',RED,1.5]]},
+{n:'เหลืองเนยนำ',c:[BUT,BLUE,RED],d:'ผนังเหลืองเนยทั้งร้าน บาร์ฟ้าเด่นขึ้นมา แดงเหลือเป็นจุดเล็ก ๆ โทนอุ่นเหมือนบ้านเพื่อน',wall:BUT,dado:BUT,bar:BLUE,scal:RED,top:CRM,f1:CRM,bench:CRM,cush:BLUE,table:CRM,chair:RED,frame:BUT,door:BLUE,awn:RED,shelf:BLUE,lamp:BLUE,fas:BUT,
+ use:[['เหลืองเนย','ผนัง กรอบหน้าร้าน',BUT,4],['ฟ้า','บาร์ เบาะ ประตู ชั้นโชว์',BLUE,2.5],['ครีม','พื้น โต๊ะ ท็อปบาร์',CRM,2],['แดง','กันสาด ขอบหยัก เก้าอี้',RED,1.2]]},
+{n:'แดงนำ',c:[RED,BUT,BLUE],d:'บาร์และหน้าร้านแดง เห็นจากไกลชัดที่สุด ผนังครีมกับฟ้าอ่อนช่วยให้ไม่แน่น',wall:CRM,dado:SKY,bar:RED,scal:BUT,top:CRM,f1:CRM,bench:RED,cush:BLUE,table:BUT,chair:RED,frame:RED,door:BLUE,awn:BUT,shelf:BLUE,lamp:BUT,fas:CRM,
+ use:[['แดง','บาร์ กรอบหน้าร้าน เก้าอี้',RED,3.5],['ครีม','ผนัง พื้น ท็อปบาร์',CRM,3],['ฟ้า','เบาะ ประตู ผนังล่างอ่อน',BLUE,2],['เหลืองเนย','กันสาด โต๊ะ ขอบหยัก',BUT,1.5]]}];
+const VIEWS=[
+{n:'ทั้งร้าน',p:[-6.2,6.2,6.8],t:[.1,.6,0],f:34,d:'ประตูอยู่หน้าขวา เข้ามาแล้วถึงบาร์เลย ฝั่งซ้ายเป็นที่นั่งไม่ขวางทางเดิน'},
+{n:'หน้าบาร์',p:[-2.2,1.65,-.5],t:[1.2,1.12,-.42],f:62,d:'สั่งและจ่ายซ้าย รับกาแฟกลาง ตู้ขนมขวา ขอบบาร์หยักแบบก้อนเมฆ'},
+{n:'ทางเข้า',p:[1.3,1.7,7.6],t:[.1,1.4,0],f:42,d:'ประตูกับกันสาดบาง ๆ เป็นจุดที่ต้องเห็นก่อนจากข้างนอก'},
+{n:'ชั้นโชว์',p:[.75,1.5,2.25],t:[2.35,.72,.7],f:62,d:'ชั้นเปิดสองชั้นวางแก้วกับงานคราฟต์ หยิบดูได้ระหว่างรอ'},
+{n:'จากสวน',p:[7.4,1.9,4.3],t:[1.7,1.15,.6],f:42,d:'กระจกสูงถึงพื้นเปิดให้เห็นชั้นโชว์ เส้นบนตรงกับกระจกหน้าร้าน'},
+{n:'ด้านบน',p:[0,10.4,.02],t:[0,0,0],f:40}];
+$('views').innerHTML=VIEWS.map((v,i)=>`<button data-i="${i}">${v.n}</button>`).join('');
+$('schemes').innerHTML=SCH.map((s,i)=>`<button data-i="${i}"><span class="sw">${s.c.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${s.n}</button>`).join('');
+$('shots').innerHTML=VIEWS.slice(0,5).map(v=>`<figure><img alt="ภาพ 3 มิติ มุม${v.n}"><figcaption><h3>${v.n}</h3><p>${v.d}</p></figcaption></figure>`).join('');
+
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene();S.background=new THREE.Color(SKY);
+S.add(new THREE.HemisphereLight('#ffffff','#f6efe2',.88));
+const sun=new THREE.DirectionalLight('#fff4dc',.17);sun.position.set(-4,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7});sun.shadow.bias=-.0008;sun.shadow.normalBias=.02;S.add(sun);
+const M={},mat=k=>M[k]||(M[k]=new THREE.MeshLambertMaterial({color:k[0]==='#'?k:'#fff',side:THREE.DoubleSide}));
+const glass=new THREE.MeshBasicMaterial({color:'#e8f6ff',transparent:true,opacity:.2,depthWrite:false,side:THREE.DoubleSide});
+const line=new THREE.LineBasicMaterial({color:INK,transparent:true,opacity:.6});
+const G={};for(const k of ['front','back','left','garden','base'])S.add(G[k]=new THREE.Group());
+let g=G.base;
+const add=(geo,m,x,y,z,e=30)=>{const o=new THREE.Mesh(geo,m===glass?glass:mat(m));o.position.set(x,y,z);if(m!==glass){o.castShadow=o.receiveShadow=true}if(e)o.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,e),line));g.add(o);return o};
+// box from min corner to max corner, metres; x right, z toward the street
+const B=(m,x0,x1,y0,y1,z0,z1)=>add(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2);
+const C=(m,x,y,z,r,h,r2=r)=>add(new THREE.CylinderGeometry(r2,r,h,28),m,x,y+h/2,z);
+const scallop=(m,len,n,h,x,y,z,ry)=>{const s=new THREE.Shape(),r=len/n/2;s.moveTo(0,0);s.lineTo(0,-h);for(let i=0;i<n;i++)s.absarc(r*(2*i+1),-h,r,Math.PI,2*Math.PI,false);s.lineTo(len,0);s.lineTo(0,0);const o=add(new THREE.ExtrudeGeometry(s,{depth:.025,bevelEnabled:false,curveSegments:10}),m,x,y,z);o.rotation.y=ry;return o};
+const canvasTex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=8;return t};
+const plane=(t,w,h,x,y,z,ry,rx=0)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true}));o.position.set(x,y,z);o.rotation.set(rx,ry,0,'YXZ');g.add(o);return o};
+const star=(c,x,y,r,col,n=6,w=.32)=>{c.strokeStyle=col;c.lineWidth=r*w;c.lineCap='round';for(let i=0;i<n/2;i++){const a=i*2*Math.PI/n+.2;c.beginPath();c.moveTo(x-Math.cos(a)*r,y-Math.sin(a)*r);c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);c.stroke()}};
+const word=(c,x,y,s,col,lw=.075)=>{c.save();c.translate(x,y);c.scale(s,s);c.strokeStyle=col;c.lineWidth=lw;c.lineCap=c.lineJoin='round';for(const st of strokes){c.beginPath();st.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke()}c.restore()};
+const signT=canvasTex(1024,320,(c)=>word(c,40,40,232,RED));
+const cupDoodle=(c,x,y,s,col)=>{c.save();c.translate(x,y);c.scale(s,s);c.strokeStyle=col;c.lineWidth=.07;c.lineCap=c.lineJoin='round';c.beginPath();c.moveTo(-.6,-.2);c.lineTo(-.45,.6);c.quadraticCurveTo(0,.75,.42,.58);c.lineTo(.6,-.22);c.quadraticCurveTo(0,-.05,-.6,-.2);c.quadraticCurveTo(0,-.42,.6,-.22);c.stroke();c.beginPath();c.moveTo(.56,0);c.quadraticCurveTo(1,.0,.5,.4);c.stroke();for(const q of[-.25,.12]){c.beginPath();c.moveTo(q,-.5);c.quadraticCurveTo(q+.15,-.65,q,-.8);c.quadraticCurveTo(q-.12,-.95,q+.03,-1.1);c.stroke()}c.restore()};
+const poster=(bg,f)=>canvasTex(300,400,(c,w,h)=>{c.fillStyle=bg;c.fillRect(0,0,w,h);f(c)});
+const P1=poster(BUT,c=>{cupDoodle(c,140,230,105,RED);star(c,240,70,28,BLUE)}),P2=poster(BLUE,c=>{star(c,150,150,92,RED,8,.24);c.fillStyle=BUT;for(let i=0;i<5;i++){c.beginPath();c.arc(50+i*50,330+(i%2)*18,14,0,7);c.fill()}}),P3=poster(CRM,c=>{word(c,24,60,60,RED);cupDoodle(c,150,290,66,INK)});
+
+// ---------- ground, garden, floor
+B('#DDE9D2',-9,9,-.14,-.08,-8,9);B('#EFE6D2',-4,3.3,-.08,-.03,2.5,4.2);
+B('f1',-2.75,2.75,-.08,0,-2.5,2.5);
+for(const [x,z,r] of [[4.1,-1.6,.6],[4.7,-.8,.45],[4,-.3,.32],[5.2,-2.4,.8],[-3.6,1.5,.42],[4.6,1.2,.28]]){const o=add(new THREE.SphereGeometry(r,20,14),'#A9C99A',x,r*.75,z,0);o.scale.y=.9}
+for(const [x,z] of [[3.5,.9],[3.7,1.7],[3.35,2.2],[3.9,.5]]){C('#7FA873',x,-.08,z,.012,.34);add(new THREE.SphereGeometry(.07,12,8),z>1.5?RED:BUT,x,.3,z,0)}
+
+// ---------- walls (hidden when looked at from outside and above)
+g=G.back;B('wall',-2.75,2.75,0,2.8,-2.58,-2.5);B('dado',-2.75,2.75,0,.95,-2.5,-2.485);
+plane(P1,.54,.72,-2.05,1.75,-2.47,0);plane(P2,.54,.72,-1.3,1.82,-2.47,0);plane(P3,.54,.72,-.55,1.72,-2.47,0);
+const decoT=canvasTex(512,256,c=>{star(c,90,90,46,RED);star(c,300,170,34,BLUE);c.fillStyle=BUT;c.strokeStyle=INK;for(const[x,y,r]of[[200,70,22],[410,80,30],[440,200,16]]){c.beginPath();c.arc(x,y,r,0,7);c.fill()}});
+plane(decoT,1.6,.8,1.1,1.95,-2.47,0);
+g=G.left;B('wall',-2.83,-2.75,0,2.8,-2.58,2.5);B('dado',-2.75,-2.735,0,.95,-2.5,2.5);plane(signT,2,.625,-2.72,1.85,-.3,Math.PI/2);plane(decoT,1.4,.7,-2.72,1.9,1.55,Math.PI/2);
+g=G.garden;B('wall',2.75,2.83,0,2.8,-2.58,.65);B('dado',2.735,2.75,0,.95,-2.5,.65);B('fas',2.75,2.83,2.3,2.8,.65,2.5);B('frame',2.7,2.86,0,2.3,2.35,2.5);
+B('frame',2.74,2.84,0,2.3,.65,.7);B('frame',2.74,2.84,2.24,2.3,.7,2.35);B('frame',2.74,2.84,0,.05,.7,2.35);B('frame',2.76,2.82,.05,2.24,1.5,1.54);B(glass,2.785,2.795,.05,2.24,.7,2.35);
+plane(signT,1.35,.42,2.845,2.55,1.55,Math.PI/2);
+// shelves and menu behind the bar
+for(const y of [1.45,1.85])B(WOOD,2.5,2.75,y,y+.035,-1.6,.1);
+{const cs=[RED,BLUE,BUT,'#ffffff'];for(let i=0;i<11;i++){C(cs[i%4],2.62,1.485,-1.5+i*.15,.038,.09,.046);if(i%3)C(cs[(i+2)%4],2.62,1.885,-1.5+i*.15,.05,.05+(i%4)*.035,.05)}}
+g=G.front;B('fas',-2.83,2.75,2.3,2.8,2.5,2.58);B('dado',-2.75,1.1,0,.45,2.5,2.58);
+for(const x of[-2.83,-1.55,-.25,1.02])B('frame',x,x+.08,.45,2.3,2.49,2.59);B('frame',-2.83,1.1,.45,.51,2.47,2.61);B('frame',-2.83,1.1,2.24,2.3,2.49,2.59);B(glass,-2.75,1.02,.51,2.24,2.53,2.54);
+B('frame',1.1,1.2,0,2.3,2.48,2.6);B('frame',2.1,2.7,0,2.3,2.48,2.6);B('frame',1.2,2.1,2.16,2.3,2.49,2.59);
+plane(signT,1.55,.485,-.85,2.55,2.6,0);
+{const p=new THREE.Group();p.position.set(1.2,0,2.58);p.rotation.y=-1.15;S.remove(p);G.front.add(p);const k=g;g=p;B('door',0,.9,.02,.75,-.045,0);B('door',0,.1,.75,2.14,-.045,0);B('door',.8,.9,.75,2.14,-.045,0);B('door',.1,.8,2.02,2.14,-.045,0);B(glass,.1,.8,.75,2.02,-.03,-.02);B(BUT,.82,.86,.9,1.2,0,.05);g=k}
+B('awn',.95,2.8,2.32,2.37,2.58,3.2);scallop('awn',1.85,9,.05,.95,2.34,3.19,0);
+
+// ---------- bar, 2.40 m: POS 65 / pick-up 95 / pastry 80
+g=G.base;
+B('bar',.7,1.22,0,.98,-1.6,0);B('top',.65,1.25,.98,1.03,-1.62,0);B('bar',.7,1.22,0,.5,0,.8);B('top',.67,1.25,.5,.54,0,.8);
+scallop('scal',2.4,12,.05,.665,.98,-1.6,-Math.PI/2).scale.set(1,1,1);
+{const o=g.children[g.children.length-1];o.scale.x=1.6/2.4}
+B(INK,.69,.7,0,.06,-1.6,.8);
+{const t=canvasTex(512,256,c=>{star(c,80,120,44,RED);star(c,410,130,38,BUT);c.fillStyle='#fff';for(const[x,y]of[[180,70],[250,170],[320,80]]){c.beginPath();c.arc(x,y,17,0,7);c.fill()}});plane(t,1.3,.6,.693,.44,-.8,-Math.PI/2)}
+B(glass,.7,1.22,.54,1.32,.02,.78);B('top',.68,1.24,1.32,1.36,0,.8);for(const z of[.02,.76])for(const x of[.7,1.2])B('scal',x,x+.02,.54,1.32,z,z+.02);B('#ffffff',.72,1.2,.92,.935,.04,.76);
+for(let i=0;i<4;i++){const o=add(new THREE.TorusGeometry(.05,.026,10,20),i%2?RED:'#E8B873',.86,.965,.13+i*.18,0);o.rotation.x=Math.PI/2;const q=add(new THREE.TorusGeometry(.05,.03,8,14,Math.PI),'#D9964A',1.05,.965,.1+i*.18,0);q.rotation.x=Math.PI/2}
+C('#ffffff',.93,.545,.22,.12,.02);C(BUT,.93,.565,.22,.1,.1);C(RED,.93,.665,.22,.025,.03);C('#ffffff',.93,.545,.56,.12,.02);C(BLUE,.93,.565,.56,.1,.1);C('#ffffff',.93,.665,.56,.025,.03);
+// POS, pick-up tray
+{const o=B(INK,-.13,.13,-.09,.09,-.01,.01);o.position.set(1.02,1.19,-1.3);o.rotation.set(0,Math.PI/2,0);C('#ffffff',1.02,1.03,-1.3,.06,.07)}
+B(BUT,.72,.8,1.03,1.05,-1.36,-1.2);
+B(WOOD,.74,1.1,1.03,1.055,-.78,-.28);for(const[x,z,c]of[[.85,-.66,RED],[1,-.54,'#ffffff'],[.85,-.4,BLUE]]){C(c,x,1.055,z,.032,.1,.045);C('#7A4A2B',x,1.152,z,.036,.005)}
+C('#ffffff',1.05,1.03,-.12,.035,.13,.035);for(let i=0;i<3;i++){const f=add(new THREE.SphereGeometry(.035,10,8),[RED,BUT,BLUE][i],1.05+(i-1)*.05,1.25+i%2*.05,-.12,0);C('#7FA873',1.05+(i-1)*.03,1.15,-.12,.005,.09)}
+// back counter, machine, grinder
+B('bar',2.17,2.74,0,.88,-1.6,.8);B('top',2.14,2.74,.88,.92,-1.6,.8);
+B('#ffffff',2.24,2.68,.98,1.3,-1.05,-.4);B('scal',2.22,2.7,1.3,1.34,-1.07,-.38);for(const z of[-1,-.5])B(INK,2.3,2.6,.92,.98,z,z+.05);for(const z of[-.9,-.58]){C(INK,2.2,1.08,z,.035,.05);B(WOOD,2.05,2.2,1.09,1.11,z-.012,z+.012)}
+B(RED,2.32,2.52,.92,1.22,-1.38,-1.2);C(glass,2.42,1.22,-1.29,.05,.15,.09);
+// display shelf 75 x 20 x 80 along the garden glass
+for(const y of[.06,.4,.76])B('shelf',2.49,2.69,y,y+.04,.85,1.6);B('shelf',2.49,2.69,0,.8,.85,.875);B('shelf',2.49,2.69,0,.8,1.575,1.6);
+{const cs=['#ffffff',BUT,BLUE,RED];for(let i=0;i<5;i++)C(cs[i%4],2.59,.8,.95+i*.135,.036,.08+(i%2)*.03,.045);for(let i=0;i<4;i++)C(cs[(i+1)%4],2.59,.44,.97+i*.16,.05,.07+(i%3)*.06,.035+(i%2)*.02);for(let i=0;i<3;i++)add(new THREE.SphereGeometry(.07,14,10),cs[(i+2)%4],2.59,.17,1+i*.22,0)}
+// ---------- L bench, tables, chairs = 7 seats
+B('bench',-2.75,-.35,0,.4,-2.5,-2);B('bench',-2.75,-2.25,0,.4,-2,1.35);B('cush',-2.73,-.37,.4,.47,-2.48,-1.99);B('cush',-2.73,-2.24,.4,.47,-1.99,1.33);
+for(const[x,z,r,c]of[[-1.7,-2.33,0,BUT],[-2.58,-.55,1.57,BLUE],[-2.58,.95,1.57,CRM]]){const o=add(new THREE.BoxGeometry(.38,.34,.12),c,x,.65,z);o.rotation.set(-.2,r,0,'YXZ')}
+for(const[x,z,r]of[[-1.85,-1.52,.28],[-.75,-1.55,.28],[-1.85,0,.28],[-1.9,.95,.22]]){C(INK,x,0,z,.16,.02);C(INK,x,.02,z,.022,.7);C('table',x,.72,z,r,.035)}
+for(const[x,z,a]of[[-.75,-.95,0],[-1.23,0,Math.PI/2]]){C('chair',x,.43,z,.18,.045);for(let i=0;i<4;i++){const t=i*Math.PI/2+.78;C(WOOD,x+Math.cos(t)*.13,0,z+Math.sin(t)*.13,.014,.43)}const o=add(new THREE.TorusGeometry(.16,.018,8,20,Math.PI),'chair',x+Math.sin(a)*.14,.6,z+Math.cos(a)*.14,0);o.rotation.y=a;for(const s of[-.16,.16])C('chair',x+Math.sin(a)*.14+Math.cos(a)*s,.45,z+Math.cos(a)*.14-Math.sin(a)*s,.016,.16)}
+for(const[x,z,c]of[[-1.8,-1.55,'#ffffff'],[-.7,-1.6,RED],[-1.88,.05,BLUE]]){C('#ffffff',x,.755,z,.07,.01);C(c,x,.765,z,.032,.07,.042)}
+// lamps
+for(const[x,z]of[[.95,-1.3],[.95,-.5],[-1.85,-1.5],[-1.85,.2]]){C(INK,x,2.1,z,.006,.7);const o=add(new THREE.SphereGeometry(.17,24,12,0,Math.PI*2,0,Math.PI/2),'lamp',x,1.97,z,0);const b=new THREE.Mesh(new THREE.SphereGeometry(.07,14,10),new THREE.MeshBasicMaterial({color:'#FFF1A8'}));b.position.set(x,1.96,z);g.add(b)}
+// street sign
+{const t=canvasTex(300,420,c=>{c.fillStyle=CRM;c.fillRect(0,0,300,420);word(c,28,50,60,RED);c.fillStyle=INK;c.font='600 30px Mali,sans-serif';c.textAlign='center';['Coffee,','Objects','& People.'].forEach((s,i)=>c.fillText(s,150,195+i*44));star(c,150,355,30,BLUE)});
+const o=add(new THREE.BoxGeometry(.5,.78,.03),RED,-.1,.39,3.35);o.rotation.x=-.2;const p=plane(t,.43,.66,-.1,.4,3.369,0,-.2)}
+
+// ---------- controls
+const cam=new THREE.PerspectiveCamera(40,1,.05,60),oc=new THREE.OrbitControls(cam,R.domElement);
+oc.enablePan=false;oc.maxPolarAngle=1.54;oc.minDistance=.6;oc.maxDistance=20;
+const st=$('stage');st.prepend(R.domElement);$('msg').remove();
+let vi=0,si=0,ang=38;
+const fit=(c,f,a,w)=>{const h=2*Math.atan(Math.tan(f*Math.PI/360)*(w||1.5)/a)*180/Math.PI;c.fov=a<(w||1.5)?Math.min(h,82):f;c.aspect=a;c.updateProjectionMatrix()};
+const cull=c=>{const p=c.position,hi=p.y>2.9;G.front.visible=!(hi&&p.z>2.5);G.back.visible=!(p.z<-2.5);G.left.visible=!(p.x<-2.75);G.garden.visible=!(hi&&p.x>2.75)};
+const draw=()=>{cull(cam);R.shadowMap.needsUpdate=true;R.render(S,cam)};
+const size=()=>{const w=st.clientWidth,h=st.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(w,h,false);fit(cam,ang,w/h,vi===0||vi===5?1.15:1.3);draw()};
+const go=i=>{vi=i;const v=VIEWS[i];ang=v.f;cam.position.set(...v.p);oc.target.set(...v.t);oc.update();size();mark('views',i)};
+const mark=(id,i)=>[...$(id).children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+const shots=()=>{const c=new THREE.PerspectiveCamera(40,1.5,.05,60),im=document.querySelectorAll('#shots img');R.setPixelRatio(1);
+ VIEWS.slice(0,5).forEach((v,i)=>{const w=i?900:1400,h=i?600:700;R.setSize(w,h,false);fit(c,v.f,w/h,1.4);c.position.set(...v.p);c.lookAt(...v.t);cull(c);R.shadowMap.needsUpdate=true;R.render(S,c);im[i].src=R.domElement.toDataURL('image/jpeg',.88)});size()};
+const paint=i=>{si=i;const s=SCH[i];for(const k in M)if(s[k])M[k].color.set(s[k]);mark('schemes',i);$('sdesc').textContent=s.d;$('ctitle').textContent='สีไหนอยู่ตรงไหน แบบ'+s.n;
+ $('pal').innerHTML=s.use.map(([n,t,c,f])=>`<div style="flex:${f};background:${c};color:${c===RED?'#fff':INK}">${n}<small>${t}</small></div>`).join('');shots()};
+$('views').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+$('schemes').onclick=e=>{const b=e.target.closest('button');if(b)paint(+b.dataset.i)};
+const zoom=k=>{cam.position.sub(oc.target).multiplyScalar(k).add(oc.target);oc.update();draw()};
+$('zin').onclick=()=>zoom(.85);$('zout').onclick=()=>zoom(1.18);
+oc.addEventListener('change',draw);
+go(0);paint(0);
+const stageObs=new ResizeObserver(size);stageObs.observe(st);
+}
+</script></body></html>

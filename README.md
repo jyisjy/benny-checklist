@@ -10,3 +10,6 @@
 1. vercel.com → Add New → Project → Import `jyisjy/benny-checklist`
 2. Framework Preset: Other, ไม่ต้องตั้ง build command แล้วกด Deploy
 3. หลังจากนั้นทุกครั้งที่มีโค้ดใหม่ใน `main` เว็บจะอัปเดตเอง
+
+## หน้าอื่น
+- `shop/index.html` โมเดล 3D ร้านในสี BENNY เปิดที่ `/shop`
